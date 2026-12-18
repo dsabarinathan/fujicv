@@ -2666,6 +2666,16 @@ data-dependent control flow that tracing cannot capture exactly.</p>
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="RuntimeError">RuntimeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the installed PyTorch has no TorchScript (2.16+).</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
         <p>Example::</p>
@@ -2679,23 +2689,7 @@ verify_torchscript(scripted, torch.randn(1, 3, 224, 224), original_model=model)
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>fujicv/export/torchscript.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-14">14</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-15">15</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-16">16</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-17">17</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-18">18</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-19">19</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-20">20</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-21">21</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-22">22</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-23">23</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-24">24</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-25">25</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-26">26</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-27">27</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-28">28</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-29">29</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-30">30</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-30">30</a></span>
 <span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-31">31</a></span>
 <span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-32">32</a></span>
 <span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-33">33</a></span>
@@ -2726,54 +2720,76 @@ verify_torchscript(scripted, torch.randn(1, 3, 224, 224), original_model=model)
 <span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-58">58</a></span>
 <span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-59">59</a></span>
 <span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-60">60</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-61">61</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-14" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-14"></a><span class="k">def</span><span class="w"> </span><span class="nf">export_torchscript</span><span class="p">(</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-15" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-15"></a>    <span class="n">model</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">,</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-16" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-16"></a>    <span class="n">output_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-17" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-17"></a>    <span class="n">example_inputs</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-18" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-18"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"trace"</span><span class="p">,</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-19" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-19"></a>    <span class="n">strict</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-20" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-20"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">ScriptModule</span><span class="p">:</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-21" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-21"></a><span class="w">    </span><span class="sd">"""Export a PyTorch model to TorchScript.</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-22" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-22"></a>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-23" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-23"></a><span class="sd">    Args:</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-24" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-24"></a><span class="sd">        model: Trained ``nn.Module`` to export (set to eval mode automatically).</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-25" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-25"></a><span class="sd">        output_path: Destination ``.pt`` file path.</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-26" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-26"></a><span class="sd">        example_inputs: Example input tensor used for tracing (ignored for</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-27" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-27"></a><span class="sd">            ``method='script'``).</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-28" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-28"></a><span class="sd">        method: ``'trace'`` (default) — use ``torch.jit.trace``; or</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-29" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-29"></a><span class="sd">            ``'script'`` — use ``torch.jit.script`` (requires scriptable model).</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-30" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-30"></a><span class="sd">        strict: Passed to ``torch.jit.trace``.  Set ``False`` if the model has</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-31" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-31"></a><span class="sd">            data-dependent control flow that tracing cannot capture exactly.</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-32" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-32"></a>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-33" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-33"></a><span class="sd">    Returns:</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-34" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-34"></a><span class="sd">        The compiled :class:`torch.jit.ScriptModule`.</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-35" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-35"></a>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-36" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-36"></a><span class="sd">    Raises:</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-37" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-37"></a><span class="sd">        ValueError: If *method* is not ``'trace'`` or ``'script'``.</span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.export_torchscript--source--__codelineno-0-80">80</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-30" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-30"></a><span class="k">def</span><span class="w"> </span><span class="nf">export_torchscript</span><span class="p">(</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-31" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-31"></a>    <span class="n">model</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">,</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-32" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-32"></a>    <span class="n">output_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-33" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-33"></a>    <span class="n">example_inputs</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-34" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-34"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"trace"</span><span class="p">,</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-35" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-35"></a>    <span class="n">strict</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-36" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-36"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">ScriptModule</span><span class="p">:</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-37" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-37"></a><span class="w">    </span><span class="sd">"""Export a PyTorch model to TorchScript.</span>
 <a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-38" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-38"></a>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-39" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-39"></a><span class="sd">    Example::</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-40" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-40"></a>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-41" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-41"></a><span class="sd">        from fujicv.export.torchscript import export_torchscript, verify_torchscript</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-42" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-42"></a><span class="sd">        import torch</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-43" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-43"></a>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-44" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-44"></a><span class="sd">        scripted = export_torchscript(model, "model.pt", torch.randn(1, 3, 224, 224))</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-45" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-45"></a><span class="sd">        verify_torchscript(scripted, torch.randn(1, 3, 224, 224), original_model=model)</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-46" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-46"></a><span class="sd">    """</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-47" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-47"></a>    <span class="n">output_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-48" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-48"></a>    <span class="n">output_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-49" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-49"></a>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-50" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-50"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-51" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-51"></a>    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-52" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-52"></a>        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"trace"</span><span class="p">:</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-53" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-53"></a>            <span class="n">scripted</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">example_inputs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="n">strict</span><span class="p">)</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-54" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-54"></a>        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"script"</span><span class="p">:</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-55" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-55"></a>            <span class="n">scripted</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">script</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-56" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-56"></a>        <span class="k">else</span><span class="p">:</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-57" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-57"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"method must be 'trace' or 'script', got '</span><span class="si">{</span><span class="n">method</span><span class="si">!r}</span><span class="s2">'"</span><span class="p">)</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-58" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-58"></a>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-59" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-59"></a>    <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">scripted</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_path</span><span class="p">))</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-60" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-60"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Model exported to TorchScript: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span>
-<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-61" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-61"></a>    <span class="k">return</span> <span class="n">scripted</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-39" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-39"></a><span class="sd">    Args:</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-40" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-40"></a><span class="sd">        model: Trained ``nn.Module`` to export (set to eval mode automatically).</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-41" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-41"></a><span class="sd">        output_path: Destination ``.pt`` file path.</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-42" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-42"></a><span class="sd">        example_inputs: Example input tensor used for tracing (ignored for</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-43" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-43"></a><span class="sd">            ``method='script'``).</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-44" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-44"></a><span class="sd">        method: ``'trace'`` (default) — use ``torch.jit.trace``; or</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-45" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-45"></a><span class="sd">            ``'script'`` — use ``torch.jit.script`` (requires scriptable model).</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-46" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-46"></a><span class="sd">        strict: Passed to ``torch.jit.trace``.  Set ``False`` if the model has</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-47" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-47"></a><span class="sd">            data-dependent control flow that tracing cannot capture exactly.</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-48" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-48"></a>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-49" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-49"></a><span class="sd">    Returns:</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-50" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-50"></a><span class="sd">        The compiled :class:`torch.jit.ScriptModule`.</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-51" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-51"></a>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-52" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-52"></a><span class="sd">    Raises:</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-53" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-53"></a><span class="sd">        ValueError: If *method* is not ``'trace'`` or ``'script'``.</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-54" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-54"></a><span class="sd">        RuntimeError: If the installed PyTorch has no TorchScript (2.16+).</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-55" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-55"></a>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-56" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-56"></a><span class="sd">    Example::</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-57" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-57"></a>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-58" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-58"></a><span class="sd">        from fujicv.export.torchscript import export_torchscript, verify_torchscript</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-59" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-59"></a><span class="sd">        import torch</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-60" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-60"></a>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-61" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-61"></a><span class="sd">        scripted = export_torchscript(model, "model.pt", torch.randn(1, 3, 224, 224))</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-62" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-62"></a><span class="sd">        verify_torchscript(scripted, torch.randn(1, 3, 224, 224), original_model=model)</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-63" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-63"></a><span class="sd">    """</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-64" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-64"></a>    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"trace"</span><span class="p">,</span> <span class="s2">"script"</span><span class="p">):</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-65" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-65"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"method must be 'trace' or 'script', got '</span><span class="si">{</span><span class="n">method</span><span class="si">!r}</span><span class="s2">'"</span><span class="p">)</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-66" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-66"></a>    <span class="n">_require_torchscript</span><span class="p">(</span><span class="s2">"export to TorchScript"</span><span class="p">)</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-67" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-67"></a>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-68" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-68"></a>    <span class="n">output_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-69" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-69"></a>    <span class="n">output_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-70" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-70"></a>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-71" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-71"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-72" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-72"></a>    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-73" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-73"></a>        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"trace"</span><span class="p">:</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-74" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-74"></a>            <span class="n">scripted</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">example_inputs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="n">strict</span><span class="p">)</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-75" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-75"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-76" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-76"></a>            <span class="n">scripted</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">script</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-77" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-77"></a>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-78" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-78"></a>    <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">scripted</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_path</span><span class="p">))</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-79" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-79"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Model exported to TorchScript: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span>
+<a id="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-80" name="fujicv.export.torchscript.export_torchscript--source--__codelineno-0-80"></a>    <span class="k">return</span> <span class="n">scripted</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2866,35 +2882,66 @@ verify_torchscript(scripted, torch.randn(1, 3, 224, 224), original_model=model)
     </table>
 
 
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="RuntimeError">RuntimeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the installed PyTorch has no TorchScript (2.16+).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
             <details class="mkdocstrings-source">
               <summary>Source code in <code>fujicv/export/torchscript.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-102">102</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-103">103</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-104">104</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-105">105</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-106">106</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-107">107</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-108">108</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-109">109</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-110">110</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-111">111</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-112">112</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-113">113</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-114">114</a></span>
-<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-115">115</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-102" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-102"></a><span class="k">def</span><span class="w"> </span><span class="nf">load_torchscript</span><span class="p">(</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-103" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-103"></a>    <span class="n">path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-104" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-104"></a>    <span class="n">map_location</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-105" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-105"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">ScriptModule</span><span class="p">:</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-106" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-106"></a><span class="w">    </span><span class="sd">"""Load a saved TorchScript model.</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-107" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-107"></a>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-108" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-108"></a><span class="sd">    Args:</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-109" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-109"></a><span class="sd">        path: Path to the ``.pt`` file.</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-110" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-110"></a><span class="sd">        map_location: Device mapping string, e.g. ``'cpu'`` or ``'cuda:0'``.</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-111" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-111"></a>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-112" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-112"></a><span class="sd">    Returns:</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-113" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-113"></a><span class="sd">        The loaded :class:`torch.jit.ScriptModule`.</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-114" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-114"></a><span class="sd">    """</span>
-<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-115" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-115"></a>    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">map_location</span><span class="o">=</span><span class="n">map_location</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-129">129</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-130">130</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-131">131</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#fujicv.export.torchscript.load_torchscript--source--__codelineno-0-138">138</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-121" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-121"></a><span class="k">def</span><span class="w"> </span><span class="nf">load_torchscript</span><span class="p">(</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-122" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-122"></a>    <span class="n">path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-123" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-123"></a>    <span class="n">map_location</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-124" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-124"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">ScriptModule</span><span class="p">:</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-125" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-125"></a><span class="w">    </span><span class="sd">"""Load a saved TorchScript model.</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-126" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-126"></a>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-127" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-127"></a><span class="sd">    Args:</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-128" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-128"></a><span class="sd">        path: Path to the ``.pt`` file.</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-129" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-129"></a><span class="sd">        map_location: Device mapping string, e.g. ``'cpu'`` or ``'cuda:0'``.</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-130" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-130"></a>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-131" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-131"></a><span class="sd">    Returns:</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-132" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-132"></a><span class="sd">        The loaded :class:`torch.jit.ScriptModule`.</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-133" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-133"></a>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-134" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-134"></a><span class="sd">    Raises:</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-135" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-135"></a><span class="sd">        RuntimeError: If the installed PyTorch has no TorchScript (2.16+).</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-136" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-136"></a><span class="sd">    """</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-137" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-137"></a>    <span class="n">_require_torchscript</span><span class="p">(</span><span class="s2">"load a TorchScript model"</span><span class="p">)</span>
+<a id="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-138" name="fujicv.export.torchscript.load_torchscript--source--__codelineno-0-138"></a>    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">map_location</span><span class="o">=</span><span class="n">map_location</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>

@@ -1379,6 +1379,14 @@
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">quantize_onnx</span><span class="p">(</span><span class="s2">"model.onnx"</span><span class="p">,</span> <span class="s2">"model_int8.onnx"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="torchscript-export">TorchScript export<a class="headerlink" href="#torchscript-export" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">PyTorch 2.16 removed TorchScript</p>
+<p><code>torch.jit.trace</code>, <code>torch.jit.script</code>, <code>torch.jit.save</code> and <code>torch.jit.load</code>
+no longer exist in PyTorch 2.16 and later. There, <code>export_torchscript</code> and
+<code>load_torchscript</code> raise a <code>RuntimeError</code>. Use ONNX export (above), or
+<code>torch.export.export</code> with <code>torch.export.save</code> / <code>torch.export.load</code>.
+To keep using TorchScript, install <code>"torch&lt;2.16"</code>.</p>
+</div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fujicv.export</span><span class="w"> </span><span class="kn">import</span> <span class="n">export_torchscript</span><span class="p">,</span> <span class="n">verify_torchscript</span><span class="p">,</span> <span class="n">load_torchscript</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
