@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1944,65 +1944,65 @@ for retrieval), or <code>'attention'</code> (learned attention pool).</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>fujicv/models/builder.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-120">120</a></span>
-<span class="normal"><a href="#__codelineno-0-121">121</a></span>
-<span class="normal"><a href="#__codelineno-0-122">122</a></span>
-<span class="normal"><a href="#__codelineno-0-123">123</a></span>
-<span class="normal"><a href="#__codelineno-0-124">124</a></span>
-<span class="normal"><a href="#__codelineno-0-125">125</a></span>
-<span class="normal"><a href="#__codelineno-0-126">126</a></span>
-<span class="normal"><a href="#__codelineno-0-127">127</a></span>
-<span class="normal"><a href="#__codelineno-0-128">128</a></span>
-<span class="normal"><a href="#__codelineno-0-129">129</a></span>
-<span class="normal"><a href="#__codelineno-0-130">130</a></span>
-<span class="normal"><a href="#__codelineno-0-131">131</a></span>
-<span class="normal"><a href="#__codelineno-0-132">132</a></span>
-<span class="normal"><a href="#__codelineno-0-133">133</a></span>
-<span class="normal"><a href="#__codelineno-0-134">134</a></span>
-<span class="normal"><a href="#__codelineno-0-135">135</a></span>
-<span class="normal"><a href="#__codelineno-0-136">136</a></span>
-<span class="normal"><a href="#__codelineno-0-137">137</a></span>
-<span class="normal"><a href="#__codelineno-0-138">138</a></span>
-<span class="normal"><a href="#__codelineno-0-139">139</a></span>
-<span class="normal"><a href="#__codelineno-0-140">140</a></span>
-<span class="normal"><a href="#__codelineno-0-141">141</a></span>
-<span class="normal"><a href="#__codelineno-0-142">142</a></span>
-<span class="normal"><a href="#__codelineno-0-143">143</a></span>
-<span class="normal"><a href="#__codelineno-0-144">144</a></span>
-<span class="normal"><a href="#__codelineno-0-145">145</a></span>
-<span class="normal"><a href="#__codelineno-0-146">146</a></span>
-<span class="normal"><a href="#__codelineno-0-147">147</a></span>
-<span class="normal"><a href="#__codelineno-0-148">148</a></span>
-<span class="normal"><a href="#__codelineno-0-149">149</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-120" name="__codelineno-0-120"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-<a id="__codelineno-0-121" name="__codelineno-0-121"></a>    <span class="bp">self</span><span class="p">,</span>
-<a id="__codelineno-0-122" name="__codelineno-0-122"></a>    <span class="n">backbone_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-<a id="__codelineno-0-123" name="__codelineno-0-123"></a>    <span class="n">backbone_source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"timm"</span><span class="p">,</span>
-<a id="__codelineno-0-124" name="__codelineno-0-124"></a>    <span class="n">pretrained</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-0-125" name="__codelineno-0-125"></a>    <span class="n">custom_layers</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-126" name="__codelineno-0-126"></a>    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"classification"</span><span class="p">,</span>
-<a id="__codelineno-0-127" name="__codelineno-0-127"></a>    <span class="n">num_outputs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-<a id="__codelineno-0-128" name="__codelineno-0-128"></a>    <span class="n">head_kwargs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-129" name="__codelineno-0-129"></a>    <span class="n">image_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">224</span><span class="p">,</span>
-<a id="__codelineno-0-130" name="__codelineno-0-130"></a>    <span class="n">drop_path_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-<a id="__codelineno-0-131" name="__codelineno-0-131"></a>    <span class="n">pooling</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"avg"</span><span class="p">,</span>
-<a id="__codelineno-0-132" name="__codelineno-0-132"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-133" name="__codelineno-0-133"></a>    <span class="k">if</span> <span class="n">task</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_VALID_TASKS</span><span class="p">:</span>
-<a id="__codelineno-0-134" name="__codelineno-0-134"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"task must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_VALID_TASKS</span><span class="p">)</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">task</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-0-135" name="__codelineno-0-135"></a>    <span class="k">if</span> <span class="n">pooling</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"avg"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">,</span> <span class="s2">"gem"</span><span class="p">,</span> <span class="s2">"attention"</span><span class="p">):</span>
-<a id="__codelineno-0-136" name="__codelineno-0-136"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-<a id="__codelineno-0-137" name="__codelineno-0-137"></a>            <span class="sa">f</span><span class="s2">"pooling must be 'avg', 'max', 'gem', or 'attention', got </span><span class="si">{</span><span class="n">pooling</span><span class="si">!r}</span><span class="s2">"</span>
-<a id="__codelineno-0-138" name="__codelineno-0-138"></a>        <span class="p">)</span>
-<a id="__codelineno-0-139" name="__codelineno-0-139"></a>
-<a id="__codelineno-0-140" name="__codelineno-0-140"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">backbone_name</span> <span class="o">=</span> <span class="n">backbone_name</span>
-<a id="__codelineno-0-141" name="__codelineno-0-141"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">backbone_source</span> <span class="o">=</span> <span class="n">backbone_source</span>
-<a id="__codelineno-0-142" name="__codelineno-0-142"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">pretrained</span> <span class="o">=</span> <span class="n">pretrained</span>
-<a id="__codelineno-0-143" name="__codelineno-0-143"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">custom_layers_cfg</span> <span class="o">=</span> <span class="n">custom_layers</span> <span class="ow">or</span> <span class="p">[]</span>
-<a id="__codelineno-0-144" name="__codelineno-0-144"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">task</span> <span class="o">=</span> <span class="n">task</span>
-<a id="__codelineno-0-145" name="__codelineno-0-145"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span> <span class="o">=</span> <span class="n">num_outputs</span>
-<a id="__codelineno-0-146" name="__codelineno-0-146"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">head_kwargs</span> <span class="o">=</span> <span class="n">head_kwargs</span> <span class="ow">or</span> <span class="p">{}</span>
-<a id="__codelineno-0-147" name="__codelineno-0-147"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">image_size</span> <span class="o">=</span> <span class="n">image_size</span>
-<a id="__codelineno-0-148" name="__codelineno-0-148"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">drop_path_rate</span> <span class="o">=</span> <span class="n">drop_path_rate</span>
-<a id="__codelineno-0-149" name="__codelineno-0-149"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">pooling</span> <span class="o">=</span> <span class="n">pooling</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-138">138</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-139">139</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-141">141</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-142">142</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-143">143</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-144">144</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-145">145</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-146">146</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-147">147</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-148">148</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-149">149</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-155">155</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-156">156</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-157">157</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-158">158</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-159">159</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-161">161</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder--source--__codelineno-0-162">162</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-133" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-133"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-134" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-134"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-135" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-135"></a>    <span class="n">backbone_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-136" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-136"></a>    <span class="n">backbone_source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"timm"</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-137" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-137"></a>    <span class="n">pretrained</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-138" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-138"></a>    <span class="n">custom_layers</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-139" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-139"></a>    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"classification"</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-140" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-140"></a>    <span class="n">num_outputs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-141" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-141"></a>    <span class="n">head_kwargs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-142" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-142"></a>    <span class="n">image_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">224</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-143" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-143"></a>    <span class="n">drop_path_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-144" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-144"></a>    <span class="n">pooling</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"avg"</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-145" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-145"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-146" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-146"></a>    <span class="k">if</span> <span class="n">task</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_VALID_TASKS</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-147" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-147"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"task must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_VALID_TASKS</span><span class="p">)</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">task</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-148" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-148"></a>    <span class="k">if</span> <span class="n">pooling</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"avg"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">,</span> <span class="s2">"gem"</span><span class="p">,</span> <span class="s2">"attention"</span><span class="p">):</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-149" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-149"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-150" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-150"></a>            <span class="sa">f</span><span class="s2">"pooling must be 'avg', 'max', 'gem', or 'attention', got </span><span class="si">{</span><span class="n">pooling</span><span class="si">!r}</span><span class="s2">"</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-151" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-151"></a>        <span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-152" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-152"></a>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-153" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-153"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">backbone_name</span> <span class="o">=</span> <span class="n">backbone_name</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-154" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-154"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">backbone_source</span> <span class="o">=</span> <span class="n">backbone_source</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-155" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-155"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">pretrained</span> <span class="o">=</span> <span class="n">pretrained</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-156" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-156"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">custom_layers_cfg</span> <span class="o">=</span> <span class="n">custom_layers</span> <span class="ow">or</span> <span class="p">[]</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-157" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-157"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">task</span> <span class="o">=</span> <span class="n">task</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-158" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-158"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span> <span class="o">=</span> <span class="n">num_outputs</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-159" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-159"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">head_kwargs</span> <span class="o">=</span> <span class="n">head_kwargs</span> <span class="ow">or</span> <span class="p">{}</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-160" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-160"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">image_size</span> <span class="o">=</span> <span class="n">image_size</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-161" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-161"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">drop_path_rate</span> <span class="o">=</span> <span class="n">drop_path_rate</span>
+<a id="fujicv.models.builder.ModelBuilder--source--__codelineno-0-162" name="fujicv.models.builder.ModelBuilder--source--__codelineno-0-162"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">pooling</span> <span class="o">=</span> <span class="n">pooling</span>
 </code></pre></div></td></tr></table></div>
                   </details>
 
@@ -2062,175 +2062,179 @@ to verify that all shapes are compatible.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>fujicv/models/builder.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-151">151</a></span>
-<span class="normal"><a href="#__codelineno-0-152">152</a></span>
-<span class="normal"><a href="#__codelineno-0-153">153</a></span>
-<span class="normal"><a href="#__codelineno-0-154">154</a></span>
-<span class="normal"><a href="#__codelineno-0-155">155</a></span>
-<span class="normal"><a href="#__codelineno-0-156">156</a></span>
-<span class="normal"><a href="#__codelineno-0-157">157</a></span>
-<span class="normal"><a href="#__codelineno-0-158">158</a></span>
-<span class="normal"><a href="#__codelineno-0-159">159</a></span>
-<span class="normal"><a href="#__codelineno-0-160">160</a></span>
-<span class="normal"><a href="#__codelineno-0-161">161</a></span>
-<span class="normal"><a href="#__codelineno-0-162">162</a></span>
-<span class="normal"><a href="#__codelineno-0-163">163</a></span>
-<span class="normal"><a href="#__codelineno-0-164">164</a></span>
-<span class="normal"><a href="#__codelineno-0-165">165</a></span>
-<span class="normal"><a href="#__codelineno-0-166">166</a></span>
-<span class="normal"><a href="#__codelineno-0-167">167</a></span>
-<span class="normal"><a href="#__codelineno-0-168">168</a></span>
-<span class="normal"><a href="#__codelineno-0-169">169</a></span>
-<span class="normal"><a href="#__codelineno-0-170">170</a></span>
-<span class="normal"><a href="#__codelineno-0-171">171</a></span>
-<span class="normal"><a href="#__codelineno-0-172">172</a></span>
-<span class="normal"><a href="#__codelineno-0-173">173</a></span>
-<span class="normal"><a href="#__codelineno-0-174">174</a></span>
-<span class="normal"><a href="#__codelineno-0-175">175</a></span>
-<span class="normal"><a href="#__codelineno-0-176">176</a></span>
-<span class="normal"><a href="#__codelineno-0-177">177</a></span>
-<span class="normal"><a href="#__codelineno-0-178">178</a></span>
-<span class="normal"><a href="#__codelineno-0-179">179</a></span>
-<span class="normal"><a href="#__codelineno-0-180">180</a></span>
-<span class="normal"><a href="#__codelineno-0-181">181</a></span>
-<span class="normal"><a href="#__codelineno-0-182">182</a></span>
-<span class="normal"><a href="#__codelineno-0-183">183</a></span>
-<span class="normal"><a href="#__codelineno-0-184">184</a></span>
-<span class="normal"><a href="#__codelineno-0-185">185</a></span>
-<span class="normal"><a href="#__codelineno-0-186">186</a></span>
-<span class="normal"><a href="#__codelineno-0-187">187</a></span>
-<span class="normal"><a href="#__codelineno-0-188">188</a></span>
-<span class="normal"><a href="#__codelineno-0-189">189</a></span>
-<span class="normal"><a href="#__codelineno-0-190">190</a></span>
-<span class="normal"><a href="#__codelineno-0-191">191</a></span>
-<span class="normal"><a href="#__codelineno-0-192">192</a></span>
-<span class="normal"><a href="#__codelineno-0-193">193</a></span>
-<span class="normal"><a href="#__codelineno-0-194">194</a></span>
-<span class="normal"><a href="#__codelineno-0-195">195</a></span>
-<span class="normal"><a href="#__codelineno-0-196">196</a></span>
-<span class="normal"><a href="#__codelineno-0-197">197</a></span>
-<span class="normal"><a href="#__codelineno-0-198">198</a></span>
-<span class="normal"><a href="#__codelineno-0-199">199</a></span>
-<span class="normal"><a href="#__codelineno-0-200">200</a></span>
-<span class="normal"><a href="#__codelineno-0-201">201</a></span>
-<span class="normal"><a href="#__codelineno-0-202">202</a></span>
-<span class="normal"><a href="#__codelineno-0-203">203</a></span>
-<span class="normal"><a href="#__codelineno-0-204">204</a></span>
-<span class="normal"><a href="#__codelineno-0-205">205</a></span>
-<span class="normal"><a href="#__codelineno-0-206">206</a></span>
-<span class="normal"><a href="#__codelineno-0-207">207</a></span>
-<span class="normal"><a href="#__codelineno-0-208">208</a></span>
-<span class="normal"><a href="#__codelineno-0-209">209</a></span>
-<span class="normal"><a href="#__codelineno-0-210">210</a></span>
-<span class="normal"><a href="#__codelineno-0-211">211</a></span>
-<span class="normal"><a href="#__codelineno-0-212">212</a></span>
-<span class="normal"><a href="#__codelineno-0-213">213</a></span>
-<span class="normal"><a href="#__codelineno-0-214">214</a></span>
-<span class="normal"><a href="#__codelineno-0-215">215</a></span>
-<span class="normal"><a href="#__codelineno-0-216">216</a></span>
-<span class="normal"><a href="#__codelineno-0-217">217</a></span>
-<span class="normal"><a href="#__codelineno-0-218">218</a></span>
-<span class="normal"><a href="#__codelineno-0-219">219</a></span>
-<span class="normal"><a href="#__codelineno-0-220">220</a></span>
-<span class="normal"><a href="#__codelineno-0-221">221</a></span>
-<span class="normal"><a href="#__codelineno-0-222">222</a></span>
-<span class="normal"><a href="#__codelineno-0-223">223</a></span>
-<span class="normal"><a href="#__codelineno-0-224">224</a></span>
-<span class="normal"><a href="#__codelineno-0-225">225</a></span>
-<span class="normal"><a href="#__codelineno-0-226">226</a></span>
-<span class="normal"><a href="#__codelineno-0-227">227</a></span>
-<span class="normal"><a href="#__codelineno-0-228">228</a></span>
-<span class="normal"><a href="#__codelineno-0-229">229</a></span>
-<span class="normal"><a href="#__codelineno-0-230">230</a></span>
-<span class="normal"><a href="#__codelineno-0-231">231</a></span>
-<span class="normal"><a href="#__codelineno-0-232">232</a></span>
-<span class="normal"><a href="#__codelineno-0-233">233</a></span>
-<span class="normal"><a href="#__codelineno-0-234">234</a></span>
-<span class="normal"><a href="#__codelineno-0-235">235</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-151" name="__codelineno-0-151"></a><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_AssembledModel</span><span class="p">:</span>
-<a id="__codelineno-0-152" name="__codelineno-0-152"></a><span class="w">    </span><span class="sd">"""Build and validate the assembled model.</span>
-<a id="__codelineno-0-153" name="__codelineno-0-153"></a>
-<a id="__codelineno-0-154" name="__codelineno-0-154"></a><span class="sd">    Runs a dummy forward pass ``torch.zeros(1, 3, image_size, image_size)``</span>
-<a id="__codelineno-0-155" name="__codelineno-0-155"></a><span class="sd">    to verify that all shapes are compatible.</span>
-<a id="__codelineno-0-156" name="__codelineno-0-156"></a>
-<a id="__codelineno-0-157" name="__codelineno-0-157"></a><span class="sd">    Returns:</span>
-<a id="__codelineno-0-158" name="__codelineno-0-158"></a><span class="sd">        An ``nn.Module`` ready for training.</span>
-<a id="__codelineno-0-159" name="__codelineno-0-159"></a><span class="sd">    """</span>
-<a id="__codelineno-0-160" name="__codelineno-0-160"></a>    <span class="n">bb</span> <span class="o">=</span> <span class="n">build_backbone</span><span class="p">(</span>
-<a id="__codelineno-0-161" name="__codelineno-0-161"></a>        <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">backbone_name</span><span class="p">,</span>
-<a id="__codelineno-0-162" name="__codelineno-0-162"></a>        <span class="n">source</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">backbone_source</span><span class="p">,</span>
-<a id="__codelineno-0-163" name="__codelineno-0-163"></a>        <span class="n">pretrained</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pretrained</span><span class="p">,</span>
-<a id="__codelineno-0-164" name="__codelineno-0-164"></a>        <span class="n">drop_path_rate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">drop_path_rate</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">drop_path_rate</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-165" name="__codelineno-0-165"></a>        <span class="n">image_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">image_size</span><span class="p">,</span>
-<a id="__codelineno-0-166" name="__codelineno-0-166"></a>    <span class="p">)</span>
-<a id="__codelineno-0-167" name="__codelineno-0-167"></a>    <span class="n">backbone</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span> <span class="o">=</span> <span class="n">bb</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span>
-<a id="__codelineno-0-168" name="__codelineno-0-168"></a>    <span class="n">out_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">bb</span><span class="p">[</span><span class="s2">"out_features"</span><span class="p">]</span>
-<a id="__codelineno-0-169" name="__codelineno-0-169"></a>    <span class="n">arch_family</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bb</span><span class="p">[</span><span class="s2">"arch_family"</span><span class="p">]</span>
-<a id="__codelineno-0-170" name="__codelineno-0-170"></a>
-<a id="__codelineno-0-171" name="__codelineno-0-171"></a>    <span class="c1"># Build optional intermediate (head) layers. These run on the pooled</span>
-<a id="__codelineno-0-172" name="__codelineno-0-172"></a>    <span class="c1"># (B, C) feature vector, so they are all 1-D building blocks.</span>
-<a id="__codelineno-0-173" name="__codelineno-0-173"></a>    <span class="n">current_features</span> <span class="o">=</span> <span class="n">out_features</span>
-<a id="__codelineno-0-174" name="__codelineno-0-174"></a>    <span class="n">layer_mods</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-175" name="__codelineno-0-175"></a>    <span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">custom_layers_cfg</span><span class="p">:</span>
-<a id="__codelineno-0-176" name="__codelineno-0-176"></a>        <span class="n">layer_type</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">,</span> <span class="s2">"LinearBNDropout"</span><span class="p">)</span>
-<a id="__codelineno-0-177" name="__codelineno-0-177"></a>        <span class="k">if</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"LinearBNDropout"</span><span class="p">:</span>
-<a id="__codelineno-0-178" name="__codelineno-0-178"></a>            <span class="n">layer_out</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"out_features"</span><span class="p">,</span> <span class="n">current_features</span><span class="p">))</span>
-<a id="__codelineno-0-179" name="__codelineno-0-179"></a>            <span class="n">dropout</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dropout"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">))</span>
-<a id="__codelineno-0-180" name="__codelineno-0-180"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">LinearBNDropout</span><span class="p">(</span><span class="n">current_features</span><span class="p">,</span> <span class="n">layer_out</span><span class="p">,</span> <span class="n">dropout</span><span class="p">))</span>
-<a id="__codelineno-0-181" name="__codelineno-0-181"></a>            <span class="n">current_features</span> <span class="o">=</span> <span class="n">layer_out</span>
-<a id="__codelineno-0-182" name="__codelineno-0-182"></a>        <span class="k">elif</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"Linear"</span><span class="p">:</span>
-<a id="__codelineno-0-183" name="__codelineno-0-183"></a>            <span class="n">layer_out</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"out_features"</span><span class="p">,</span> <span class="n">current_features</span><span class="p">))</span>
-<a id="__codelineno-0-184" name="__codelineno-0-184"></a>            <span class="n">bias</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"bias"</span><span class="p">,</span> <span class="kc">True</span><span class="p">))</span>
-<a id="__codelineno-0-185" name="__codelineno-0-185"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">current_features</span><span class="p">,</span> <span class="n">layer_out</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">))</span>
-<a id="__codelineno-0-186" name="__codelineno-0-186"></a>            <span class="n">current_features</span> <span class="o">=</span> <span class="n">layer_out</span>
-<a id="__codelineno-0-187" name="__codelineno-0-187"></a>        <span class="k">elif</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"Dropout"</span><span class="p">:</span>
-<a id="__codelineno-0-188" name="__codelineno-0-188"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"p"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))))</span>
-<a id="__codelineno-0-189" name="__codelineno-0-189"></a>        <span class="k">elif</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"LayerNorm"</span><span class="p">:</span>
-<a id="__codelineno-0-190" name="__codelineno-0-190"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">current_features</span><span class="p">))</span>
-<a id="__codelineno-0-191" name="__codelineno-0-191"></a>        <span class="k">elif</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"BatchNorm1d"</span><span class="p">:</span>
-<a id="__codelineno-0-192" name="__codelineno-0-192"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm1d</span><span class="p">(</span><span class="n">current_features</span><span class="p">))</span>
-<a id="__codelineno-0-193" name="__codelineno-0-193"></a>        <span class="k">elif</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"Activation"</span><span class="p">:</span>
-<a id="__codelineno-0-194" name="__codelineno-0-194"></a>            <span class="n">fn</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fn"</span><span class="p">,</span> <span class="s2">"relu"</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-<a id="__codelineno-0-195" name="__codelineno-0-195"></a>            <span class="k">if</span> <span class="n">fn</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_ACTIVATIONS</span><span class="p">:</span>
-<a id="__codelineno-0-196" name="__codelineno-0-196"></a>                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-<a id="__codelineno-0-197" name="__codelineno-0-197"></a>                    <span class="sa">f</span><span class="s2">"Unknown activation </span><span class="si">{</span><span class="n">fn</span><span class="si">!r}</span><span class="s2">. Choose from </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_ACTIVATIONS</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
-<a id="__codelineno-0-198" name="__codelineno-0-198"></a>                <span class="p">)</span>
-<a id="__codelineno-0-199" name="__codelineno-0-199"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_ACTIVATIONS</span><span class="p">[</span><span class="n">fn</span><span class="p">]())</span>
-<a id="__codelineno-0-200" name="__codelineno-0-200"></a>        <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-0-201" name="__codelineno-0-201"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown custom layer type: </span><span class="si">{</span><span class="n">layer_type</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-0-202" name="__codelineno-0-202"></a>
-<a id="__codelineno-0-203" name="__codelineno-0-203"></a>    <span class="n">custom_seq</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">layer_mods</span><span class="p">)</span>
-<a id="__codelineno-0-204" name="__codelineno-0-204"></a>
-<a id="__codelineno-0-205" name="__codelineno-0-205"></a>    <span class="c1"># Feature pooling module (applied to 4-D backbone maps).</span>
-<a id="__codelineno-0-206" name="__codelineno-0-206"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pooling</span> <span class="o">==</span> <span class="s2">"avg"</span><span class="p">:</span>
-<a id="__codelineno-0-207" name="__codelineno-0-207"></a>        <span class="n">pool</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">AdaptiveAvgPool2d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-0-208" name="__codelineno-0-208"></a>    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">pooling</span> <span class="o">==</span> <span class="s2">"max"</span><span class="p">:</span>
-<a id="__codelineno-0-209" name="__codelineno-0-209"></a>        <span class="n">pool</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">AdaptiveMaxPool2d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-0-210" name="__codelineno-0-210"></a>    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">pooling</span> <span class="o">==</span> <span class="s2">"gem"</span><span class="p">:</span>
-<a id="__codelineno-0-211" name="__codelineno-0-211"></a>        <span class="n">pool</span> <span class="o">=</span> <span class="n">GeM</span><span class="p">()</span>
-<a id="__codelineno-0-212" name="__codelineno-0-212"></a>    <span class="k">else</span><span class="p">:</span>  <span class="c1"># attention</span>
-<a id="__codelineno-0-213" name="__codelineno-0-213"></a>        <span class="n">pool</span> <span class="o">=</span> <span class="n">AttentionPool</span><span class="p">(</span><span class="n">out_features</span><span class="p">)</span>
-<a id="__codelineno-0-214" name="__codelineno-0-214"></a>
-<a id="__codelineno-0-215" name="__codelineno-0-215"></a>    <span class="c1"># Build head</span>
-<a id="__codelineno-0-216" name="__codelineno-0-216"></a>    <span class="n">head_cls</span> <span class="o">=</span> <span class="n">_TASK_HEADS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="p">]</span>
-<a id="__codelineno-0-217" name="__codelineno-0-217"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"classification"</span><span class="p">,</span> <span class="s2">"multiclass"</span><span class="p">):</span>
-<a id="__codelineno-0-218" name="__codelineno-0-218"></a>        <span class="n">count_kwarg</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"num_classes"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span><span class="p">}</span>
-<a id="__codelineno-0-219" name="__codelineno-0-219"></a>    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span> <span class="o">==</span> <span class="s2">"regression"</span><span class="p">:</span>
-<a id="__codelineno-0-220" name="__codelineno-0-220"></a>        <span class="n">count_kwarg</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"num_outputs"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span><span class="p">}</span>
-<a id="__codelineno-0-221" name="__codelineno-0-221"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-0-222" name="__codelineno-0-222"></a>        <span class="n">count_kwarg</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"num_labels"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span><span class="p">}</span>
-<a id="__codelineno-0-223" name="__codelineno-0-223"></a>    <span class="n">head</span> <span class="o">=</span> <span class="n">head_cls</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="n">current_features</span><span class="p">,</span> <span class="o">**</span><span class="n">count_kwarg</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">head_kwargs</span><span class="p">)</span>
-<a id="__codelineno-0-224" name="__codelineno-0-224"></a>
-<a id="__codelineno-0-225" name="__codelineno-0-225"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">_AssembledModel</span><span class="p">(</span>
-<a id="__codelineno-0-226" name="__codelineno-0-226"></a>        <span class="n">backbone</span><span class="p">,</span> <span class="n">arch_family</span><span class="p">,</span> <span class="n">custom_seq</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">pool_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pooling</span>
-<a id="__codelineno-0-227" name="__codelineno-0-227"></a>    <span class="p">)</span>
-<a id="__codelineno-0-228" name="__codelineno-0-228"></a>
-<a id="__codelineno-0-229" name="__codelineno-0-229"></a>    <span class="c1"># Validate with dummy forward pass</span>
-<a id="__codelineno-0-230" name="__codelineno-0-230"></a>    <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
-<a id="__codelineno-0-231" name="__codelineno-0-231"></a>    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-<a id="__codelineno-0-232" name="__codelineno-0-232"></a>        <span class="n">dummy</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">image_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">image_size</span><span class="p">)</span>
-<a id="__codelineno-0-233" name="__codelineno-0-233"></a>        <span class="n">model</span><span class="p">(</span><span class="n">dummy</span><span class="p">)</span>  <span class="c1"># raises if shapes are incompatible</span>
-<a id="__codelineno-0-234" name="__codelineno-0-234"></a>    <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
-<a id="__codelineno-0-235" name="__codelineno-0-235"></a>    <span class="k">return</span> <span class="n">model</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-164">164</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-165">165</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-166">166</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-167">167</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-168">168</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-169">169</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-170">170</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-171">171</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-175">175</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-176">176</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-177">177</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-178">178</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-179">179</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-180">180</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-181">181</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-183">183</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-184">184</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-185">185</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-188">188</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-189">189</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-190">190</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-191">191</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-192">192</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-194">194</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-197">197</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-198">198</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-210">210</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-216">216</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-217">217</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-218">218</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-219">219</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-220">220</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-221">221</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-222">222</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-223">223</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-224">224</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-225">225</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-226">226</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-227">227</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-228">228</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-229">229</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-230">230</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-231">231</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-232">232</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-233">233</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-234">234</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-235">235</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-236">236</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-237">237</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-238">238</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-239">239</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-240">240</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-241">241</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-242">242</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-243">243</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-244">244</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-245">245</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-246">246</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-247">247</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-248">248</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-249">249</a></span>
+<span class="normal"><a href="#fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-250">250</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-164" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-164"></a><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_AssembledModel</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-165" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-165"></a><span class="w">    </span><span class="sd">"""Build and validate the assembled model.</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-166" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-166"></a>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-167" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-167"></a><span class="sd">    Runs a dummy forward pass ``torch.zeros(1, 3, image_size, image_size)``</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-168" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-168"></a><span class="sd">    to verify that all shapes are compatible.</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-169" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-169"></a>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-170" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-170"></a><span class="sd">    Returns:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-171" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-171"></a><span class="sd">        An ``nn.Module`` ready for training.</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-172" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-172"></a><span class="sd">    """</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-173" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-173"></a>    <span class="n">bb</span> <span class="o">=</span> <span class="n">build_backbone</span><span class="p">(</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-174" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-174"></a>        <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">backbone_name</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-175" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-175"></a>        <span class="n">source</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">backbone_source</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-176" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-176"></a>        <span class="n">pretrained</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pretrained</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-177" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-177"></a>        <span class="n">drop_path_rate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">drop_path_rate</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">drop_path_rate</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-178" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-178"></a>        <span class="n">image_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">image_size</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-179" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-179"></a>        <span class="c1"># Custom pooling needs the unpooled feature map / tokens.</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-180" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-180"></a>        <span class="n">pooled</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pooling</span> <span class="o">==</span> <span class="s2">"avg"</span><span class="p">,</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-181" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-181"></a>    <span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-182" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-182"></a>    <span class="n">backbone</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span> <span class="o">=</span> <span class="n">bb</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-183" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-183"></a>    <span class="n">out_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">bb</span><span class="p">[</span><span class="s2">"out_features"</span><span class="p">]</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-184" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-184"></a>    <span class="n">arch_family</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bb</span><span class="p">[</span><span class="s2">"arch_family"</span><span class="p">]</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-185" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-185"></a>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-186" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-186"></a>    <span class="c1"># Build optional intermediate (head) layers. These run on the pooled</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-187" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-187"></a>    <span class="c1"># (B, C) feature vector, so they are all 1-D building blocks.</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-188" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-188"></a>    <span class="n">current_features</span> <span class="o">=</span> <span class="n">out_features</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-189" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-189"></a>    <span class="n">layer_mods</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-190" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-190"></a>    <span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">custom_layers_cfg</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-191" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-191"></a>        <span class="n">layer_type</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">,</span> <span class="s2">"LinearBNDropout"</span><span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-192" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-192"></a>        <span class="k">if</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"LinearBNDropout"</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-193" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-193"></a>            <span class="n">layer_out</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"out_features"</span><span class="p">,</span> <span class="n">current_features</span><span class="p">))</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-194" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-194"></a>            <span class="n">dropout</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dropout"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">))</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-195" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-195"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">LinearBNDropout</span><span class="p">(</span><span class="n">current_features</span><span class="p">,</span> <span class="n">layer_out</span><span class="p">,</span> <span class="n">dropout</span><span class="p">))</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-196" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-196"></a>            <span class="n">current_features</span> <span class="o">=</span> <span class="n">layer_out</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-197" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-197"></a>        <span class="k">elif</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"Linear"</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-198" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-198"></a>            <span class="n">layer_out</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"out_features"</span><span class="p">,</span> <span class="n">current_features</span><span class="p">))</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-199" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-199"></a>            <span class="n">bias</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"bias"</span><span class="p">,</span> <span class="kc">True</span><span class="p">))</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-200" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-200"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">current_features</span><span class="p">,</span> <span class="n">layer_out</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">))</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-201" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-201"></a>            <span class="n">current_features</span> <span class="o">=</span> <span class="n">layer_out</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-202" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-202"></a>        <span class="k">elif</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"Dropout"</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-203" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-203"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"p"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))))</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-204" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-204"></a>        <span class="k">elif</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"LayerNorm"</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-205" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-205"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">current_features</span><span class="p">))</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-206" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-206"></a>        <span class="k">elif</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"BatchNorm1d"</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-207" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-207"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm1d</span><span class="p">(</span><span class="n">current_features</span><span class="p">))</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-208" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-208"></a>        <span class="k">elif</span> <span class="n">layer_type</span> <span class="o">==</span> <span class="s2">"Activation"</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-209" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-209"></a>            <span class="n">fn</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fn"</span><span class="p">,</span> <span class="s2">"relu"</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-210" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-210"></a>            <span class="k">if</span> <span class="n">fn</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_ACTIVATIONS</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-211" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-211"></a>                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-212" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-212"></a>                    <span class="sa">f</span><span class="s2">"Unknown activation </span><span class="si">{</span><span class="n">fn</span><span class="si">!r}</span><span class="s2">. Choose from </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_ACTIVATIONS</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-213" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-213"></a>                <span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-214" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-214"></a>            <span class="n">layer_mods</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_ACTIVATIONS</span><span class="p">[</span><span class="n">fn</span><span class="p">]())</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-215" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-215"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-216" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-216"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown custom layer type: </span><span class="si">{</span><span class="n">layer_type</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-217" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-217"></a>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-218" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-218"></a>    <span class="n">custom_seq</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">layer_mods</span><span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-219" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-219"></a>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-220" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-220"></a>    <span class="c1"># Feature pooling module (applied to 4-D backbone maps).</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-221" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-221"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pooling</span> <span class="o">==</span> <span class="s2">"avg"</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-222" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-222"></a>        <span class="n">pool</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">AdaptiveAvgPool2d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-223" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-223"></a>    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">pooling</span> <span class="o">==</span> <span class="s2">"max"</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-224" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-224"></a>        <span class="n">pool</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">AdaptiveMaxPool2d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-225" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-225"></a>    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">pooling</span> <span class="o">==</span> <span class="s2">"gem"</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-226" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-226"></a>        <span class="n">pool</span> <span class="o">=</span> <span class="n">GeM</span><span class="p">()</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-227" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-227"></a>    <span class="k">else</span><span class="p">:</span>  <span class="c1"># attention</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-228" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-228"></a>        <span class="n">pool</span> <span class="o">=</span> <span class="n">AttentionPool</span><span class="p">(</span><span class="n">out_features</span><span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-229" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-229"></a>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-230" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-230"></a>    <span class="c1"># Build head</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-231" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-231"></a>    <span class="n">head_cls</span> <span class="o">=</span> <span class="n">_TASK_HEADS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="p">]</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-232" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-232"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"classification"</span><span class="p">,</span> <span class="s2">"multiclass"</span><span class="p">):</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-233" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-233"></a>        <span class="n">count_kwarg</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"num_classes"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span><span class="p">}</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-234" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-234"></a>    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span> <span class="o">==</span> <span class="s2">"regression"</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-235" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-235"></a>        <span class="n">count_kwarg</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"num_outputs"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span><span class="p">}</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-236" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-236"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-237" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-237"></a>        <span class="n">count_kwarg</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"num_labels"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span><span class="p">}</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-238" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-238"></a>    <span class="n">head</span> <span class="o">=</span> <span class="n">head_cls</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="n">current_features</span><span class="p">,</span> <span class="o">**</span><span class="n">count_kwarg</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">head_kwargs</span><span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-239" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-239"></a>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-240" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-240"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">_AssembledModel</span><span class="p">(</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-241" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-241"></a>        <span class="n">backbone</span><span class="p">,</span> <span class="n">arch_family</span><span class="p">,</span> <span class="n">custom_seq</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="n">pool</span><span class="p">,</span> <span class="n">pool_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pooling</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-242" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-242"></a>    <span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-243" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-243"></a>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-244" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-244"></a>    <span class="c1"># Validate with dummy forward pass</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-245" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-245"></a>    <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-246" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-246"></a>    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-247" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-247"></a>        <span class="n">dummy</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">image_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">image_size</span><span class="p">)</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-248" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-248"></a>        <span class="n">model</span><span class="p">(</span><span class="n">dummy</span><span class="p">)</span>  <span class="c1"># raises if shapes are incompatible</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-249" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-249"></a>    <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+<a id="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-250" name="fujicv.models.builder.ModelBuilder.build--source--__codelineno-0-250"></a>    <span class="k">return</span> <span class="n">model</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2254,7 +2258,7 @@ to verify that all shapes are compatible.</p>
 
 
 <a href="#fujicv.models.backbone.build_backbone" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">build_backbone</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'timm'</span><span class="p">,</span> <span class="n">pretrained</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">in_chans</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">features_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">out_indices</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">drop_path_rate</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">image_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">224</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">build_backbone</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'timm'</span><span class="p">,</span> <span class="n">pretrained</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">in_chans</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">features_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">out_indices</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">drop_path_rate</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">image_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">224</span><span class="p">,</span> <span class="n">pooled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
@@ -2380,11 +2384,30 @@ HF repo id like <code>'google/vit-base-patch16-224'</code>).</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Spatial size for the HF output-width probe (default 224).</p>
+                <p>Spatial size for output-width probes (default 224).</p>
               </div>
             </td>
             <td>
                   <code>224</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>pooled</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>True</code> (default) returns a globally pooled <code>(B, C)</code> vector
+where the zoo supports it. <code>False</code> returns unpooled <code>(B, C, H, W)</code>
+maps (CNNs) or <code>(B, N, C)</code> tokens (transformers) so a custom pooling
+module can be applied. Hugging Face backbones are always unpooled.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
             </td>
           </tr>
       </tbody>
@@ -2475,101 +2498,117 @@ HF repo id like <code>'google/vit-base-patch16-224'</code>).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>fujicv/models/backbone.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-218">218</a></span>
-<span class="normal"><a href="#__codelineno-0-219">219</a></span>
-<span class="normal"><a href="#__codelineno-0-220">220</a></span>
-<span class="normal"><a href="#__codelineno-0-221">221</a></span>
-<span class="normal"><a href="#__codelineno-0-222">222</a></span>
-<span class="normal"><a href="#__codelineno-0-223">223</a></span>
-<span class="normal"><a href="#__codelineno-0-224">224</a></span>
-<span class="normal"><a href="#__codelineno-0-225">225</a></span>
-<span class="normal"><a href="#__codelineno-0-226">226</a></span>
-<span class="normal"><a href="#__codelineno-0-227">227</a></span>
-<span class="normal"><a href="#__codelineno-0-228">228</a></span>
-<span class="normal"><a href="#__codelineno-0-229">229</a></span>
-<span class="normal"><a href="#__codelineno-0-230">230</a></span>
-<span class="normal"><a href="#__codelineno-0-231">231</a></span>
-<span class="normal"><a href="#__codelineno-0-232">232</a></span>
-<span class="normal"><a href="#__codelineno-0-233">233</a></span>
-<span class="normal"><a href="#__codelineno-0-234">234</a></span>
-<span class="normal"><a href="#__codelineno-0-235">235</a></span>
-<span class="normal"><a href="#__codelineno-0-236">236</a></span>
-<span class="normal"><a href="#__codelineno-0-237">237</a></span>
-<span class="normal"><a href="#__codelineno-0-238">238</a></span>
-<span class="normal"><a href="#__codelineno-0-239">239</a></span>
-<span class="normal"><a href="#__codelineno-0-240">240</a></span>
-<span class="normal"><a href="#__codelineno-0-241">241</a></span>
-<span class="normal"><a href="#__codelineno-0-242">242</a></span>
-<span class="normal"><a href="#__codelineno-0-243">243</a></span>
-<span class="normal"><a href="#__codelineno-0-244">244</a></span>
-<span class="normal"><a href="#__codelineno-0-245">245</a></span>
-<span class="normal"><a href="#__codelineno-0-246">246</a></span>
-<span class="normal"><a href="#__codelineno-0-247">247</a></span>
-<span class="normal"><a href="#__codelineno-0-248">248</a></span>
-<span class="normal"><a href="#__codelineno-0-249">249</a></span>
-<span class="normal"><a href="#__codelineno-0-250">250</a></span>
-<span class="normal"><a href="#__codelineno-0-251">251</a></span>
-<span class="normal"><a href="#__codelineno-0-252">252</a></span>
-<span class="normal"><a href="#__codelineno-0-253">253</a></span>
-<span class="normal"><a href="#__codelineno-0-254">254</a></span>
-<span class="normal"><a href="#__codelineno-0-255">255</a></span>
-<span class="normal"><a href="#__codelineno-0-256">256</a></span>
-<span class="normal"><a href="#__codelineno-0-257">257</a></span>
-<span class="normal"><a href="#__codelineno-0-258">258</a></span>
-<span class="normal"><a href="#__codelineno-0-259">259</a></span>
-<span class="normal"><a href="#__codelineno-0-260">260</a></span>
-<span class="normal"><a href="#__codelineno-0-261">261</a></span>
-<span class="normal"><a href="#__codelineno-0-262">262</a></span>
-<span class="normal"><a href="#__codelineno-0-263">263</a></span>
-<span class="normal"><a href="#__codelineno-0-264">264</a></span>
-<span class="normal"><a href="#__codelineno-0-265">265</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-218" name="__codelineno-0-218"></a><span class="k">def</span><span class="w"> </span><span class="nf">build_backbone</span><span class="p">(</span>
-<a id="__codelineno-0-219" name="__codelineno-0-219"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-<a id="__codelineno-0-220" name="__codelineno-0-220"></a>    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"timm"</span><span class="p">,</span>
-<a id="__codelineno-0-221" name="__codelineno-0-221"></a>    <span class="n">pretrained</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-0-222" name="__codelineno-0-222"></a>    <span class="n">in_chans</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
-<a id="__codelineno-0-223" name="__codelineno-0-223"></a>    <span class="n">features_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-0-224" name="__codelineno-0-224"></a>    <span class="n">out_indices</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-225" name="__codelineno-0-225"></a>    <span class="n">drop_path_rate</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-226" name="__codelineno-0-226"></a>    <span class="n">image_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">224</span><span class="p">,</span>
-<a id="__codelineno-0-227" name="__codelineno-0-227"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<a id="__codelineno-0-228" name="__codelineno-0-228"></a><span class="w">    </span><span class="sd">"""Build a backbone model from timm, torchvision, or Hugging Face.</span>
-<a id="__codelineno-0-229" name="__codelineno-0-229"></a>
-<a id="__codelineno-0-230" name="__codelineno-0-230"></a><span class="sd">    Args:</span>
-<a id="__codelineno-0-231" name="__codelineno-0-231"></a><span class="sd">        name: Model name (e.g. ``'resnet50'``, ``'vit_tiny_patch16_224'``, or a</span>
-<a id="__codelineno-0-232" name="__codelineno-0-232"></a><span class="sd">            HF repo id like ``'google/vit-base-patch16-224'``).</span>
-<a id="__codelineno-0-233" name="__codelineno-0-233"></a><span class="sd">        source: Model zoo — ``'timm'`` (default), ``'torchvision'``, or</span>
-<a id="__codelineno-0-234" name="__codelineno-0-234"></a><span class="sd">            ``'hf'`` (Hugging Face ``transformers``).</span>
-<a id="__codelineno-0-235" name="__codelineno-0-235"></a><span class="sd">        pretrained: Load pretrained ImageNet weights when ``True``.</span>
-<a id="__codelineno-0-236" name="__codelineno-0-236"></a><span class="sd">        in_chans: Number of input channels (default 3; ``'hf'`` requires 3).</span>
-<a id="__codelineno-0-237" name="__codelineno-0-237"></a><span class="sd">        features_only: (timm only) Return intermediate feature maps.</span>
-<a id="__codelineno-0-238" name="__codelineno-0-238"></a><span class="sd">        out_indices: (timm only) Which feature stages to return.</span>
-<a id="__codelineno-0-239" name="__codelineno-0-239"></a><span class="sd">        image_size: Spatial size for the HF output-width probe (default 224).</span>
-<a id="__codelineno-0-240" name="__codelineno-0-240"></a>
-<a id="__codelineno-0-241" name="__codelineno-0-241"></a><span class="sd">    Returns:</span>
-<a id="__codelineno-0-242" name="__codelineno-0-242"></a><span class="sd">        Dict with keys:</span>
-<a id="__codelineno-0-243" name="__codelineno-0-243"></a>
-<a id="__codelineno-0-244" name="__codelineno-0-244"></a><span class="sd">        * ``model`` — the ``nn.Module`` backbone (classifier head removed).</span>
-<a id="__codelineno-0-245" name="__codelineno-0-245"></a><span class="sd">        * ``out_features`` — integer channel width of the last feature map.</span>
-<a id="__codelineno-0-246" name="__codelineno-0-246"></a><span class="sd">        * ``arch_family`` — ``'cnn'`` or ``'vit'``.</span>
-<a id="__codelineno-0-247" name="__codelineno-0-247"></a>
-<a id="__codelineno-0-248" name="__codelineno-0-248"></a><span class="sd">    Raises:</span>
-<a id="__codelineno-0-249" name="__codelineno-0-249"></a><span class="sd">        ValueError: If *source* is not recognised.</span>
-<a id="__codelineno-0-250" name="__codelineno-0-250"></a><span class="sd">    """</span>
-<a id="__codelineno-0-251" name="__codelineno-0-251"></a>    <span class="n">source</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-<a id="__codelineno-0-252" name="__codelineno-0-252"></a>    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"timm"</span><span class="p">:</span>
-<a id="__codelineno-0-253" name="__codelineno-0-253"></a>        <span class="k">return</span> <span class="n">_build_timm_backbone</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">pretrained</span><span class="p">,</span> <span class="n">in_chans</span><span class="p">,</span> <span class="n">features_only</span><span class="p">,</span> <span class="n">out_indices</span><span class="p">,</span> <span class="n">drop_path_rate</span><span class="p">)</span>
-<a id="__codelineno-0-254" name="__codelineno-0-254"></a>    <span class="k">elif</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"torchvision"</span><span class="p">:</span>
-<a id="__codelineno-0-255" name="__codelineno-0-255"></a>        <span class="k">if</span> <span class="n">features_only</span><span class="p">:</span>
-<a id="__codelineno-0-256" name="__codelineno-0-256"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"features_only is not supported for source='torchvision'"</span><span class="p">)</span>
-<a id="__codelineno-0-257" name="__codelineno-0-257"></a>        <span class="k">return</span> <span class="n">_build_torchvision_backbone</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">pretrained</span><span class="p">)</span>
-<a id="__codelineno-0-258" name="__codelineno-0-258"></a>    <span class="k">elif</span> <span class="n">source</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"hf"</span><span class="p">,</span> <span class="s2">"huggingface"</span><span class="p">,</span> <span class="s2">"transformers"</span><span class="p">):</span>
-<a id="__codelineno-0-259" name="__codelineno-0-259"></a>        <span class="k">if</span> <span class="n">features_only</span><span class="p">:</span>
-<a id="__codelineno-0-260" name="__codelineno-0-260"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"features_only is not supported for source='hf'"</span><span class="p">)</span>
-<a id="__codelineno-0-261" name="__codelineno-0-261"></a>        <span class="k">return</span> <span class="n">_build_hf_backbone</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">pretrained</span><span class="p">,</span> <span class="n">in_chans</span><span class="p">,</span> <span class="n">image_size</span><span class="o">=</span><span class="n">image_size</span><span class="p">)</span>
-<a id="__codelineno-0-262" name="__codelineno-0-262"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-0-263" name="__codelineno-0-263"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-<a id="__codelineno-0-264" name="__codelineno-0-264"></a>            <span class="sa">f</span><span class="s2">"Unknown source </span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2">. Choose 'timm', 'torchvision', or 'hf'."</span>
-<a id="__codelineno-0-265" name="__codelineno-0-265"></a>        <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-272">272</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-273">273</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-274">274</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-275">275</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-276">276</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-277">277</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-278">278</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-279">279</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-280">280</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-281">281</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-282">282</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-283">283</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-284">284</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-285">285</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-286">286</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-287">287</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-288">288</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-289">289</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-290">290</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-291">291</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-292">292</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-293">293</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-294">294</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-295">295</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-296">296</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-300">300</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-301">301</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-302">302</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-313">313</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-314">314</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-317">317</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-318">318</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-319">319</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-320">320</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-321">321</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-322">322</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-323">323</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-324">324</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-325">325</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-326">326</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.build_backbone--source--__codelineno-0-327">327</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-272" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-272"></a><span class="k">def</span><span class="w"> </span><span class="nf">build_backbone</span><span class="p">(</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-273" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-273"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-274" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-274"></a>    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"timm"</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-275" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-275"></a>    <span class="n">pretrained</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-276" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-276"></a>    <span class="n">in_chans</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-277" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-277"></a>    <span class="n">features_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-278" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-278"></a>    <span class="n">out_indices</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-279" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-279"></a>    <span class="n">drop_path_rate</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-280" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-280"></a>    <span class="n">image_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">224</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-281" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-281"></a>    <span class="n">pooled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-282" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-282"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-283" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-283"></a><span class="w">    </span><span class="sd">"""Build a backbone model from timm, torchvision, or Hugging Face.</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-284" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-284"></a>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-285" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-285"></a><span class="sd">    Args:</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-286" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-286"></a><span class="sd">        name: Model name (e.g. ``'resnet50'``, ``'vit_tiny_patch16_224'``, or a</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-287" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-287"></a><span class="sd">            HF repo id like ``'google/vit-base-patch16-224'``).</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-288" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-288"></a><span class="sd">        source: Model zoo — ``'timm'`` (default), ``'torchvision'``, or</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-289" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-289"></a><span class="sd">            ``'hf'`` (Hugging Face ``transformers``).</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-290" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-290"></a><span class="sd">        pretrained: Load pretrained ImageNet weights when ``True``.</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-291" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-291"></a><span class="sd">        in_chans: Number of input channels (default 3; ``'hf'`` requires 3).</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-292" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-292"></a><span class="sd">        features_only: (timm only) Return intermediate feature maps.</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-293" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-293"></a><span class="sd">        out_indices: (timm only) Which feature stages to return.</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-294" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-294"></a><span class="sd">        image_size: Spatial size for output-width probes (default 224).</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-295" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-295"></a><span class="sd">        pooled: ``True`` (default) returns a globally pooled ``(B, C)`` vector</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-296" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-296"></a><span class="sd">            where the zoo supports it. ``False`` returns unpooled ``(B, C, H, W)``</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-297" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-297"></a><span class="sd">            maps (CNNs) or ``(B, N, C)`` tokens (transformers) so a custom pooling</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-298" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-298"></a><span class="sd">            module can be applied. Hugging Face backbones are always unpooled.</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-299" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-299"></a>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-300" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-300"></a><span class="sd">    Returns:</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-301" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-301"></a><span class="sd">        Dict with keys:</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-302" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-302"></a>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-303" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-303"></a><span class="sd">        * ``model`` — the ``nn.Module`` backbone (classifier head removed).</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-304" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-304"></a><span class="sd">        * ``out_features`` — integer channel width of the last feature map.</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-305" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-305"></a><span class="sd">        * ``arch_family`` — ``'cnn'`` or ``'vit'``.</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-306" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-306"></a>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-307" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-307"></a><span class="sd">    Raises:</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-308" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-308"></a><span class="sd">        ValueError: If *source* is not recognised.</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-309" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-309"></a><span class="sd">    """</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-310" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-310"></a>    <span class="n">source</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-311" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-311"></a>    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"timm"</span><span class="p">:</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-312" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-312"></a>        <span class="k">return</span> <span class="n">_build_timm_backbone</span><span class="p">(</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-313" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-313"></a>            <span class="n">name</span><span class="p">,</span> <span class="n">pretrained</span><span class="p">,</span> <span class="n">in_chans</span><span class="p">,</span> <span class="n">features_only</span><span class="p">,</span> <span class="n">out_indices</span><span class="p">,</span> <span class="n">drop_path_rate</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-314" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-314"></a>            <span class="n">pooled</span><span class="o">=</span><span class="n">pooled</span><span class="p">,</span> <span class="n">image_size</span><span class="o">=</span><span class="n">image_size</span><span class="p">,</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-315" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-315"></a>        <span class="p">)</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-316" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-316"></a>    <span class="k">elif</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"torchvision"</span><span class="p">:</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-317" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-317"></a>        <span class="k">if</span> <span class="n">features_only</span><span class="p">:</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-318" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-318"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"features_only is not supported for source='torchvision'"</span><span class="p">)</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-319" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-319"></a>        <span class="k">return</span> <span class="n">_build_torchvision_backbone</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">pretrained</span><span class="p">,</span> <span class="n">pooled</span><span class="o">=</span><span class="n">pooled</span><span class="p">,</span> <span class="n">image_size</span><span class="o">=</span><span class="n">image_size</span><span class="p">)</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-320" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-320"></a>    <span class="k">elif</span> <span class="n">source</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"hf"</span><span class="p">,</span> <span class="s2">"huggingface"</span><span class="p">,</span> <span class="s2">"transformers"</span><span class="p">):</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-321" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-321"></a>        <span class="k">if</span> <span class="n">features_only</span><span class="p">:</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-322" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-322"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"features_only is not supported for source='hf'"</span><span class="p">)</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-323" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-323"></a>        <span class="k">return</span> <span class="n">_build_hf_backbone</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">pretrained</span><span class="p">,</span> <span class="n">in_chans</span><span class="p">,</span> <span class="n">image_size</span><span class="o">=</span><span class="n">image_size</span><span class="p">)</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-324" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-324"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-325" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-325"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-326" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-326"></a>            <span class="sa">f</span><span class="s2">"Unknown source </span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2">. Choose 'timm', 'torchvision', or 'hf'."</span>
+<a id="fujicv.models.backbone.build_backbone--source--__codelineno-0-327" name="fujicv.models.backbone.build_backbone--source--__codelineno-0-327"></a>        <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2664,63 +2703,63 @@ HF repo id like <code>'google/vit-base-patch16-224'</code>).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>fujicv/models/backbone.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-268">268</a></span>
-<span class="normal"><a href="#__codelineno-0-269">269</a></span>
-<span class="normal"><a href="#__codelineno-0-270">270</a></span>
-<span class="normal"><a href="#__codelineno-0-271">271</a></span>
-<span class="normal"><a href="#__codelineno-0-272">272</a></span>
-<span class="normal"><a href="#__codelineno-0-273">273</a></span>
-<span class="normal"><a href="#__codelineno-0-274">274</a></span>
-<span class="normal"><a href="#__codelineno-0-275">275</a></span>
-<span class="normal"><a href="#__codelineno-0-276">276</a></span>
-<span class="normal"><a href="#__codelineno-0-277">277</a></span>
-<span class="normal"><a href="#__codelineno-0-278">278</a></span>
-<span class="normal"><a href="#__codelineno-0-279">279</a></span>
-<span class="normal"><a href="#__codelineno-0-280">280</a></span>
-<span class="normal"><a href="#__codelineno-0-281">281</a></span>
-<span class="normal"><a href="#__codelineno-0-282">282</a></span>
-<span class="normal"><a href="#__codelineno-0-283">283</a></span>
-<span class="normal"><a href="#__codelineno-0-284">284</a></span>
-<span class="normal"><a href="#__codelineno-0-285">285</a></span>
-<span class="normal"><a href="#__codelineno-0-286">286</a></span>
-<span class="normal"><a href="#__codelineno-0-287">287</a></span>
-<span class="normal"><a href="#__codelineno-0-288">288</a></span>
-<span class="normal"><a href="#__codelineno-0-289">289</a></span>
-<span class="normal"><a href="#__codelineno-0-290">290</a></span>
-<span class="normal"><a href="#__codelineno-0-291">291</a></span>
-<span class="normal"><a href="#__codelineno-0-292">292</a></span>
-<span class="normal"><a href="#__codelineno-0-293">293</a></span>
-<span class="normal"><a href="#__codelineno-0-294">294</a></span>
-<span class="normal"><a href="#__codelineno-0-295">295</a></span>
-<span class="normal"><a href="#__codelineno-0-296">296</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-268" name="__codelineno-0-268"></a><span class="k">def</span><span class="w"> </span><span class="nf">list_available_backbones</span><span class="p">(</span>
-<a id="__codelineno-0-269" name="__codelineno-0-269"></a>    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"timm"</span><span class="p">,</span>
-<a id="__codelineno-0-270" name="__codelineno-0-270"></a>    <span class="nb">filter</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-271" name="__codelineno-0-271"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<a id="__codelineno-0-272" name="__codelineno-0-272"></a><span class="w">    </span><span class="sd">"""List available backbone model names.</span>
-<a id="__codelineno-0-273" name="__codelineno-0-273"></a>
-<a id="__codelineno-0-274" name="__codelineno-0-274"></a><span class="sd">    Args:</span>
-<a id="__codelineno-0-275" name="__codelineno-0-275"></a><span class="sd">        source: ``'timm'`` or ``'torchvision'``.</span>
-<a id="__codelineno-0-276" name="__codelineno-0-276"></a><span class="sd">        filter: Substring filter applied to model names (case-insensitive).</span>
-<a id="__codelineno-0-277" name="__codelineno-0-277"></a>
-<a id="__codelineno-0-278" name="__codelineno-0-278"></a><span class="sd">    Returns:</span>
-<a id="__codelineno-0-279" name="__codelineno-0-279"></a><span class="sd">        Sorted list of model name strings.</span>
-<a id="__codelineno-0-280" name="__codelineno-0-280"></a><span class="sd">    """</span>
-<a id="__codelineno-0-281" name="__codelineno-0-281"></a>    <span class="n">source</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-<a id="__codelineno-0-282" name="__codelineno-0-282"></a>    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"timm"</span><span class="p">:</span>
-<a id="__codelineno-0-283" name="__codelineno-0-283"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">timm</span>
-<a id="__codelineno-0-284" name="__codelineno-0-284"></a>
-<a id="__codelineno-0-285" name="__codelineno-0-285"></a>        <span class="n">names</span> <span class="o">=</span> <span class="n">timm</span><span class="o">.</span><span class="n">list_models</span><span class="p">()</span>
-<a id="__codelineno-0-286" name="__codelineno-0-286"></a>    <span class="k">elif</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"torchvision"</span><span class="p">:</span>
-<a id="__codelineno-0-287" name="__codelineno-0-287"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision.models</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv_models</span>
-<a id="__codelineno-0-288" name="__codelineno-0-288"></a>
-<a id="__codelineno-0-289" name="__codelineno-0-289"></a>        <span class="n">names</span> <span class="o">=</span> <span class="n">tv_models</span><span class="o">.</span><span class="n">list_models</span><span class="p">()</span>
-<a id="__codelineno-0-290" name="__codelineno-0-290"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-0-291" name="__codelineno-0-291"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown source </span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2">. Choose 'timm' or 'torchvision'."</span><span class="p">)</span>
-<a id="__codelineno-0-292" name="__codelineno-0-292"></a>
-<a id="__codelineno-0-293" name="__codelineno-0-293"></a>    <span class="k">if</span> <span class="nb">filter</span><span class="p">:</span>
-<a id="__codelineno-0-294" name="__codelineno-0-294"></a>        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="nb">filter</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
-<a id="__codelineno-0-295" name="__codelineno-0-295"></a>
-<a id="__codelineno-0-296" name="__codelineno-0-296"></a>    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-330">330</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-331">331</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-332">332</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-333">333</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-334">334</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-335">335</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-336">336</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-337">337</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-338">338</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-339">339</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-347">347</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-348">348</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-353">353</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-354">354</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-355">355</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-356">356</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-357">357</a></span>
+<span class="normal"><a href="#fujicv.models.backbone.list_available_backbones--source--__codelineno-0-358">358</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-330" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-330"></a><span class="k">def</span><span class="w"> </span><span class="nf">list_available_backbones</span><span class="p">(</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-331" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-331"></a>    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"timm"</span><span class="p">,</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-332" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-332"></a>    <span class="nb">filter</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-333" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-333"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-334" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-334"></a><span class="w">    </span><span class="sd">"""List available backbone model names.</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-335" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-335"></a>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-336" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-336"></a><span class="sd">    Args:</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-337" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-337"></a><span class="sd">        source: ``'timm'`` or ``'torchvision'``.</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-338" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-338"></a><span class="sd">        filter: Substring filter applied to model names (case-insensitive).</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-339" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-339"></a>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-340" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-340"></a><span class="sd">    Returns:</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-341" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-341"></a><span class="sd">        Sorted list of model name strings.</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-342" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-342"></a><span class="sd">    """</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-343" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-343"></a>    <span class="n">source</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-344" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-344"></a>    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"timm"</span><span class="p">:</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-345" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-345"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">timm</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-346" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-346"></a>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-347" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-347"></a>        <span class="n">names</span> <span class="o">=</span> <span class="n">timm</span><span class="o">.</span><span class="n">list_models</span><span class="p">()</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-348" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-348"></a>    <span class="k">elif</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"torchvision"</span><span class="p">:</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-349" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-349"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision.models</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv_models</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-350" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-350"></a>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-351" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-351"></a>        <span class="n">names</span> <span class="o">=</span> <span class="n">tv_models</span><span class="o">.</span><span class="n">list_models</span><span class="p">()</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-352" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-352"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-353" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-353"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown source </span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2">. Choose 'timm' or 'torchvision'."</span><span class="p">)</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-354" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-354"></a>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-355" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-355"></a>    <span class="k">if</span> <span class="nb">filter</span><span class="p">:</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-356" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-356"></a>        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="nb">filter</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-357" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-357"></a>
+<a id="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-358" name="fujicv.models.backbone.list_available_backbones--source--__codelineno-0-358"></a>    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2820,33 +2859,33 @@ HF repo id like <code>'google/vit-base-patch16-224'</code>).</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>fujicv/models/head.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-18">18</a></span>
-<span class="normal"><a href="#__codelineno-0-19">19</a></span>
-<span class="normal"><a href="#__codelineno-0-20">20</a></span>
-<span class="normal"><a href="#__codelineno-0-21">21</a></span>
-<span class="normal"><a href="#__codelineno-0-22">22</a></span>
-<span class="normal"><a href="#__codelineno-0-23">23</a></span>
-<span class="normal"><a href="#__codelineno-0-24">24</a></span>
-<span class="normal"><a href="#__codelineno-0-25">25</a></span>
-<span class="normal"><a href="#__codelineno-0-26">26</a></span>
-<span class="normal"><a href="#__codelineno-0-27">27</a></span>
-<span class="normal"><a href="#__codelineno-0-28">28</a></span>
-<span class="normal"><a href="#__codelineno-0-29">29</a></span>
-<span class="normal"><a href="#__codelineno-0-30">30</a></span>
-<span class="normal"><a href="#__codelineno-0-31">31</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19"></a>    <span class="bp">self</span><span class="p">,</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20"></a>    <span class="n">in_features</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21"></a>    <span class="n">num_classes</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22"></a>    <span class="n">dropout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">in_features</span> <span class="o">=</span> <span class="n">in_features</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">num_classes</span> <span class="o">=</span> <span class="n">num_classes</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27"></a>    <span class="n">layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28"></a>    <span class="k">if</span> <span class="n">dropout</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="n">dropout</span><span class="p">))</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30"></a>    <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">))</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">)</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead--source--__codelineno-0-31">31</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-18" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-18"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-19" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-19"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-20" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-20"></a>    <span class="n">in_features</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-21" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-21"></a>    <span class="n">num_classes</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-22" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-22"></a>    <span class="n">dropout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-23" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-23"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-24" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-24"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-25" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-25"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">in_features</span> <span class="o">=</span> <span class="n">in_features</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-26" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-26"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">num_classes</span> <span class="o">=</span> <span class="n">num_classes</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-27" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-27"></a>    <span class="n">layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-28" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-28"></a>    <span class="k">if</span> <span class="n">dropout</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-29" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-29"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="n">dropout</span><span class="p">))</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-30" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-30"></a>    <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">))</span>
+<a id="fujicv.models.head.ClassificationHead--source--__codelineno-0-31" name="fujicv.models.head.ClassificationHead--source--__codelineno-0-31"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
                   </details>
 
@@ -2881,11 +2920,11 @@ HF repo id like <code>'google/vit-base-patch16-224'</code>).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>fujicv/models/head.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-33">33</a></span>
-<span class="normal"><a href="#__codelineno-0-34">34</a></span>
-<span class="normal"><a href="#__codelineno-0-35">35</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-33" name="__codelineno-0-33"></a><span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
-<a id="__codelineno-0-34" name="__codelineno-0-34"></a><span class="w">    </span><span class="sd">"""Forward pass returning raw logits of shape ``(B, num_classes)``."""</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.models.head.ClassificationHead.forward--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead.forward--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#fujicv.models.head.ClassificationHead.forward--source--__codelineno-0-35">35</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.models.head.ClassificationHead.forward--source--__codelineno-0-33" name="fujicv.models.head.ClassificationHead.forward--source--__codelineno-0-33"></a><span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<a id="fujicv.models.head.ClassificationHead.forward--source--__codelineno-0-34" name="fujicv.models.head.ClassificationHead.forward--source--__codelineno-0-34"></a><span class="w">    </span><span class="sd">"""Forward pass returning raw logits of shape ``(B, num_classes)``."""</span>
+<a id="fujicv.models.head.ClassificationHead.forward--source--__codelineno-0-35" name="fujicv.models.head.ClassificationHead.forward--source--__codelineno-0-35"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2992,33 +3031,33 @@ HF repo id like <code>'google/vit-base-patch16-224'</code>).</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>fujicv/models/head.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-47">47</a></span>
-<span class="normal"><a href="#__codelineno-0-48">48</a></span>
-<span class="normal"><a href="#__codelineno-0-49">49</a></span>
-<span class="normal"><a href="#__codelineno-0-50">50</a></span>
-<span class="normal"><a href="#__codelineno-0-51">51</a></span>
-<span class="normal"><a href="#__codelineno-0-52">52</a></span>
-<span class="normal"><a href="#__codelineno-0-53">53</a></span>
-<span class="normal"><a href="#__codelineno-0-54">54</a></span>
-<span class="normal"><a href="#__codelineno-0-55">55</a></span>
-<span class="normal"><a href="#__codelineno-0-56">56</a></span>
-<span class="normal"><a href="#__codelineno-0-57">57</a></span>
-<span class="normal"><a href="#__codelineno-0-58">58</a></span>
-<span class="normal"><a href="#__codelineno-0-59">59</a></span>
-<span class="normal"><a href="#__codelineno-0-60">60</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-47" name="__codelineno-0-47"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-<a id="__codelineno-0-48" name="__codelineno-0-48"></a>    <span class="bp">self</span><span class="p">,</span>
-<a id="__codelineno-0-49" name="__codelineno-0-49"></a>    <span class="n">in_features</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-<a id="__codelineno-0-50" name="__codelineno-0-50"></a>    <span class="n">num_outputs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-0-51" name="__codelineno-0-51"></a>    <span class="n">dropout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-<a id="__codelineno-0-52" name="__codelineno-0-52"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-53" name="__codelineno-0-53"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-<a id="__codelineno-0-54" name="__codelineno-0-54"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">in_features</span> <span class="o">=</span> <span class="n">in_features</span>
-<a id="__codelineno-0-55" name="__codelineno-0-55"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span> <span class="o">=</span> <span class="n">num_outputs</span>
-<a id="__codelineno-0-56" name="__codelineno-0-56"></a>    <span class="n">layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-57" name="__codelineno-0-57"></a>    <span class="k">if</span> <span class="n">dropout</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
-<a id="__codelineno-0-58" name="__codelineno-0-58"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="n">dropout</span><span class="p">))</span>
-<a id="__codelineno-0-59" name="__codelineno-0-59"></a>    <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="p">,</span> <span class="n">num_outputs</span><span class="p">))</span>
-<a id="__codelineno-0-60" name="__codelineno-0-60"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">)</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead--source--__codelineno-0-60">60</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.models.head.RegressionHead--source--__codelineno-0-47" name="fujicv.models.head.RegressionHead--source--__codelineno-0-47"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-48" name="fujicv.models.head.RegressionHead--source--__codelineno-0-48"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-49" name="fujicv.models.head.RegressionHead--source--__codelineno-0-49"></a>    <span class="n">in_features</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-50" name="fujicv.models.head.RegressionHead--source--__codelineno-0-50"></a>    <span class="n">num_outputs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-51" name="fujicv.models.head.RegressionHead--source--__codelineno-0-51"></a>    <span class="n">dropout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-52" name="fujicv.models.head.RegressionHead--source--__codelineno-0-52"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-53" name="fujicv.models.head.RegressionHead--source--__codelineno-0-53"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-54" name="fujicv.models.head.RegressionHead--source--__codelineno-0-54"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">in_features</span> <span class="o">=</span> <span class="n">in_features</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-55" name="fujicv.models.head.RegressionHead--source--__codelineno-0-55"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span> <span class="o">=</span> <span class="n">num_outputs</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-56" name="fujicv.models.head.RegressionHead--source--__codelineno-0-56"></a>    <span class="n">layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-57" name="fujicv.models.head.RegressionHead--source--__codelineno-0-57"></a>    <span class="k">if</span> <span class="n">dropout</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-58" name="fujicv.models.head.RegressionHead--source--__codelineno-0-58"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="n">dropout</span><span class="p">))</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-59" name="fujicv.models.head.RegressionHead--source--__codelineno-0-59"></a>    <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="p">,</span> <span class="n">num_outputs</span><span class="p">))</span>
+<a id="fujicv.models.head.RegressionHead--source--__codelineno-0-60" name="fujicv.models.head.RegressionHead--source--__codelineno-0-60"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
                   </details>
 
@@ -3053,17 +3092,17 @@ HF repo id like <code>'google/vit-base-patch16-224'</code>).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>fujicv/models/head.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-62">62</a></span>
-<span class="normal"><a href="#__codelineno-0-63">63</a></span>
-<span class="normal"><a href="#__codelineno-0-64">64</a></span>
-<span class="normal"><a href="#__codelineno-0-65">65</a></span>
-<span class="normal"><a href="#__codelineno-0-66">66</a></span>
-<span class="normal"><a href="#__codelineno-0-67">67</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-62" name="__codelineno-0-62"></a><span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
-<a id="__codelineno-0-63" name="__codelineno-0-63"></a><span class="w">    </span><span class="sd">"""Forward pass returning predictions of shape ``(B, num_outputs)``."""</span>
-<a id="__codelineno-0-64" name="__codelineno-0-64"></a>    <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<a id="__codelineno-0-65" name="__codelineno-0-65"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-<a id="__codelineno-0-66" name="__codelineno-0-66"></a>        <span class="n">out</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># (B,)</span>
-<a id="__codelineno-0-67" name="__codelineno-0-67"></a>    <span class="k">return</span> <span class="n">out</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.models.head.RegressionHead.forward--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead.forward--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead.forward--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead.forward--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead.forward--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#fujicv.models.head.RegressionHead.forward--source--__codelineno-0-67">67</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-62" name="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-62"></a><span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<a id="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-63" name="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-63"></a><span class="w">    </span><span class="sd">"""Forward pass returning predictions of shape ``(B, num_outputs)``."""</span>
+<a id="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-64" name="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-64"></a>    <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-65" name="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-65"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_outputs</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<a id="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-66" name="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-66"></a>        <span class="n">out</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># (B,)</span>
+<a id="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-67" name="fujicv.models.head.RegressionHead.forward--source--__codelineno-0-67"></a>    <span class="k">return</span> <span class="n">out</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3170,33 +3209,33 @@ HF repo id like <code>'google/vit-base-patch16-224'</code>).</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>fujicv/models/head.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-79">79</a></span>
-<span class="normal"><a href="#__codelineno-0-80">80</a></span>
-<span class="normal"><a href="#__codelineno-0-81">81</a></span>
-<span class="normal"><a href="#__codelineno-0-82">82</a></span>
-<span class="normal"><a href="#__codelineno-0-83">83</a></span>
-<span class="normal"><a href="#__codelineno-0-84">84</a></span>
-<span class="normal"><a href="#__codelineno-0-85">85</a></span>
-<span class="normal"><a href="#__codelineno-0-86">86</a></span>
-<span class="normal"><a href="#__codelineno-0-87">87</a></span>
-<span class="normal"><a href="#__codelineno-0-88">88</a></span>
-<span class="normal"><a href="#__codelineno-0-89">89</a></span>
-<span class="normal"><a href="#__codelineno-0-90">90</a></span>
-<span class="normal"><a href="#__codelineno-0-91">91</a></span>
-<span class="normal"><a href="#__codelineno-0-92">92</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-79" name="__codelineno-0-79"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-<a id="__codelineno-0-80" name="__codelineno-0-80"></a>    <span class="bp">self</span><span class="p">,</span>
-<a id="__codelineno-0-81" name="__codelineno-0-81"></a>    <span class="n">in_features</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-<a id="__codelineno-0-82" name="__codelineno-0-82"></a>    <span class="n">num_labels</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-<a id="__codelineno-0-83" name="__codelineno-0-83"></a>    <span class="n">dropout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-<a id="__codelineno-0-84" name="__codelineno-0-84"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-85" name="__codelineno-0-85"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-<a id="__codelineno-0-86" name="__codelineno-0-86"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">in_features</span> <span class="o">=</span> <span class="n">in_features</span>
-<a id="__codelineno-0-87" name="__codelineno-0-87"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">num_labels</span> <span class="o">=</span> <span class="n">num_labels</span>
-<a id="__codelineno-0-88" name="__codelineno-0-88"></a>    <span class="n">layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-89" name="__codelineno-0-89"></a>    <span class="k">if</span> <span class="n">dropout</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
-<a id="__codelineno-0-90" name="__codelineno-0-90"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="n">dropout</span><span class="p">))</span>
-<a id="__codelineno-0-91" name="__codelineno-0-91"></a>    <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="p">,</span> <span class="n">num_labels</span><span class="p">))</span>
-<a id="__codelineno-0-92" name="__codelineno-0-92"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">)</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead--source--__codelineno-0-92">92</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-79" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-79"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-80" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-80"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-81" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-81"></a>    <span class="n">in_features</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-82" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-82"></a>    <span class="n">num_labels</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-83" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-83"></a>    <span class="n">dropout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-84" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-84"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-85" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-85"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-86" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-86"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">in_features</span> <span class="o">=</span> <span class="n">in_features</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-87" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-87"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">num_labels</span> <span class="o">=</span> <span class="n">num_labels</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-88" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-88"></a>    <span class="n">layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-89" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-89"></a>    <span class="k">if</span> <span class="n">dropout</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-90" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-90"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="n">dropout</span><span class="p">))</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-91" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-91"></a>    <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="p">,</span> <span class="n">num_labels</span><span class="p">))</span>
+<a id="fujicv.models.head.MultiLabelHead--source--__codelineno-0-92" name="fujicv.models.head.MultiLabelHead--source--__codelineno-0-92"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
                   </details>
 
@@ -3231,11 +3270,11 @@ HF repo id like <code>'google/vit-base-patch16-224'</code>).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>fujicv/models/head.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-94">94</a></span>
-<span class="normal"><a href="#__codelineno-0-95">95</a></span>
-<span class="normal"><a href="#__codelineno-0-96">96</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-94" name="__codelineno-0-94"></a><span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
-<a id="__codelineno-0-95" name="__codelineno-0-95"></a><span class="w">    </span><span class="sd">"""Forward pass returning logits of shape ``(B, num_labels)``."""</span>
-<a id="__codelineno-0-96" name="__codelineno-0-96"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#fujicv.models.head.MultiLabelHead.forward--source--__codelineno-0-94">94</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead.forward--source--__codelineno-0-95">95</a></span>
+<span class="normal"><a href="#fujicv.models.head.MultiLabelHead.forward--source--__codelineno-0-96">96</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="fujicv.models.head.MultiLabelHead.forward--source--__codelineno-0-94" name="fujicv.models.head.MultiLabelHead.forward--source--__codelineno-0-94"></a><span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<a id="fujicv.models.head.MultiLabelHead.forward--source--__codelineno-0-95" name="fujicv.models.head.MultiLabelHead.forward--source--__codelineno-0-95"></a><span class="w">    </span><span class="sd">"""Forward pass returning logits of shape ``(B, num_labels)``."""</span>
+<a id="fujicv.models.head.MultiLabelHead.forward--source--__codelineno-0-96" name="fujicv.models.head.MultiLabelHead.forward--source--__codelineno-0-96"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3331,10 +3370,10 @@ HF repo id like <code>'google/vit-base-patch16-224'</code>).</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1387,9 +1387,45 @@
 </code></pre></div>
 <h2 id="label-format">Label format<a class="headerlink" href="#label-format" title="Permanent link">&para;</a></h2>
 <p>Targets are multi-hot float vectors of length <code>num_outputs</code>. With
-<code>CSVImageDataset</code>, the label column may be a space/comma-separated string of the
-active label indices, or a list — it is converted to a <code>(num_labels,)</code> float
-tensor automatically.</p>
+<code>CSVImageDataset</code>, each row of the label column is a space/comma-separated
+string (or a list), read according to <code>multilabel_format</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>multilabel_format</code></th>
+<th>Row</th>
+<th>Target (<code>num_classes=3</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"indices"</code></td>
+<td><code>"0 2"</code></td>
+<td><code>[1, 0, 1]</code></td>
+</tr>
+<tr>
+<td><code>"dense"</code></td>
+<td><code>"1 0 1"</code></td>
+<td><code>[1, 0, 1]</code></td>
+</tr>
+<tr>
+<td><code>"names"</code></td>
+<td><code>"cat dog"</code></td>
+<td>multi-hot over <code>class_to_idx</code></td>
+</tr>
+</tbody>
+</table>
+<p>An empty or missing label means "no labels". The default, <code>"auto"</code>, picks
+<code>"names"</code> if any token is not a number and <code>"dense"</code> if every row has the same
+number of 0/1 values; otherwise <code>"indices"</code>. Rows such as <code>"0 1"</code> are
+ambiguous, so set the format and <code>num_classes</code> explicitly:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fujicv.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">CSVImageDataset</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">ds</span> <span class="o">=</span> <span class="n">CSVImageDataset</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s2">"images/"</span><span class="p">,</span> <span class="s2">"path"</span><span class="p">,</span> <span class="s2">"labels"</span><span class="p">,</span> <span class="s2">"multilabel"</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>                     <span class="n">transform</span><span class="o">=</span><span class="n">val_tf</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">multilabel_format</span><span class="o">=</span><span class="s2">"indices"</span><span class="p">)</span>
+</code></pre></div>
+<p>Labels are checked when the dataset is created: out-of-range indices, unknown
+names and vectors of the wrong length raise <code>ValueError</code>.</p>
 <h2 id="loss-functions">Loss functions<a class="headerlink" href="#loss-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1413,16 +1449,23 @@ tensor automatically.</p>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fujicv.losses.multilabel</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsymmetricLoss</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">loss_fn</span> <span class="o">=</span> <span class="n">AsymmetricLoss</span><span class="p">(</span><span class="n">gamma_pos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">gamma_neg</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fujicv.losses.multilabel</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsymmetricLoss</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">loss_fn</span> <span class="o">=</span> <span class="n">AsymmetricLoss</span><span class="p">(</span><span class="n">gamma_pos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">gamma_neg</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
 <p><code>mAP</code> (mean average precision) is the standard multi-label metric.
-<code>PerLabelAUROC</code> and <code>HammingLoss</code> are also available.</p>
+<code>PerLabelAUROC</code>, <code>SubsetAccuracy</code> and <code>HammingLoss</code> are also available.</p>
+<p>The <code>Trainer</code> passes these metrics sigmoid probabilities, so thresholded
+metrics behave exactly like the <code>Predictor</code>. When calling <code>SubsetAccuracy</code> or
+<code>HammingLoss</code> yourself on raw logits, pass <code>from_logits=True</code>.</p>
 <h2 id="thresholding-at-inference">Thresholding at inference<a class="headerlink" href="#thresholding-at-inference" title="Permanent link">&para;</a></h2>
-<p>The <code>Predictor</code> applies a 0.5 sigmoid threshold by default and returns the list
-of predicted labels plus a mean confidence.</p>
+<p>The <code>Predictor</code> applies a 0.5 threshold to sigmoid probabilities by default and
+returns the list of predicted labels plus a mean confidence. Use the same
+threshold for validation and inference:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">metrics</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"subset_acc"</span><span class="p">:</span> <span class="n">SubsetAccuracy</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)}</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">predictor</span> <span class="o">=</span> <span class="n">Predictor</span><span class="o">.</span><span class="n">from_checkpoint</span><span class="p">(</span><span class="s2">"runs/multilabel/best.pt"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+</code></pre></div>
 
 
 
@@ -1505,10 +1548,10 @@ of predicted labels plus a mean confidence.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
