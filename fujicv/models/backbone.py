@@ -23,6 +23,8 @@ def _build_timm_backbone(
     features_only: bool,
     out_indices: Optional[List[int]],
     drop_path_rate: Optional[float] = None,
+    pooled: bool = True,
+    image_size: int = 224,
 ) -> Dict[str, Any]:
     try:
         import timm
@@ -40,11 +42,35 @@ def _build_timm_backbone(
             kwargs["out_indices"] = out_indices
     if drop_path_rate is not None and drop_path_rate > 0.0:
         kwargs["drop_path_rate"] = drop_path_rate
+    if not pooled and not features_only:
+        kwargs["global_pool"] = ""  # return (B, C, H, W) maps or (B, N, C) tokens
 
-    model = timm.create_model(name, **kwargs)
+    try:
+        model = timm.create_model(name, **kwargs)
+    except TypeError as exc:
+        if "global_pool" not in kwargs:
+            raise
+        raise ValueError(
+            f"timm model {name!r} cannot return unpooled features ({exc}). "
+            "Use pooling='avg' with this backbone."
+        ) from exc
 
     # Determine output feature dimension
-    if features_only:
+    if not pooled and not features_only:
+        model.eval()
+        with torch.no_grad():
+            feats = model(torch.zeros(1, in_chans, image_size, image_size))
+        model.train()
+        if feats.dim() == 4:
+            out_features = feats.shape[1]
+        elif feats.dim() == 3:
+            out_features = feats.shape[-1]
+        else:
+            raise ValueError(
+                f"timm model {name!r} still returns pooled features with global_pool=''. "
+                "Use pooling='avg' with this backbone."
+            )
+    elif features_only:
         # features_only models return list; take last stage
         dummy = torch.zeros(1, in_chans, 224, 224)
         with torch.no_grad():
@@ -151,9 +177,30 @@ def _build_hf_backbone(
     return {"model": wrapper, "out_features": out_features, "arch_family": arch_family}
 
 
+_TV_RESNET_LIKE = re.compile(r"^(resnet|resnext|wide_resnet|regnet)")
+
+
+def _torchvision_spatial_extractor(model: nn.Module, name: str) -> nn.Module:
+    """Return the part of a torchvision classifier that outputs ``(B, C, H, W)``."""
+    if _TV_RESNET_LIKE.match(name) and hasattr(model, "avgpool") and hasattr(model, "fc"):
+        return nn.Sequential(
+            *[m for n, m in model.named_children() if n not in ("avgpool", "fc")]
+        )
+    features = getattr(model, "features", None)
+    if isinstance(features, nn.Module) and hasattr(model, "avgpool"):
+        # EfficientNet, MobileNetV2/V3, ConvNeXt, VGG, AlexNet
+        return features
+    raise ValueError(
+        f"Custom pooling is not supported for torchvision model {name!r}: FujiCV "
+        "cannot locate its spatial feature map. Use pooling='avg' or source='timm'."
+    )
+
+
 def _build_torchvision_backbone(
     name: str,
     pretrained: bool,
+    pooled: bool = True,
+    image_size: int = 224,
 ) -> Dict[str, Any]:
     try:
         import torchvision.models as tv_models
@@ -208,6 +255,13 @@ def _build_torchvision_backbone(
             "Supported models expose .fc, .classifier, or .head attributes."
         )
 
+    if not pooled:
+        model = _torchvision_spatial_extractor(model, name)
+        model.eval()
+        with torch.no_grad():
+            out_features = model(torch.zeros(1, 3, image_size, image_size)).shape[1]
+        model.train()
+
     return {
         "model": model,
         "out_features": out_features,
@@ -224,6 +278,7 @@ def build_backbone(
     out_indices: Optional[List[int]] = None,
     drop_path_rate: Optional[float] = None,
     image_size: int = 224,
+    pooled: bool = True,
 ) -> Dict[str, Any]:
     """Build a backbone model from timm, torchvision, or Hugging Face.
 
@@ -236,7 +291,11 @@ def build_backbone(
         in_chans: Number of input channels (default 3; ``'hf'`` requires 3).
         features_only: (timm only) Return intermediate feature maps.
         out_indices: (timm only) Which feature stages to return.
-        image_size: Spatial size for the HF output-width probe (default 224).
+        image_size: Spatial size for output-width probes (default 224).
+        pooled: ``True`` (default) returns a globally pooled ``(B, C)`` vector
+            where the zoo supports it. ``False`` returns unpooled ``(B, C, H, W)``
+            maps (CNNs) or ``(B, N, C)`` tokens (transformers) so a custom pooling
+            module can be applied. Hugging Face backbones are always unpooled.
 
     Returns:
         Dict with keys:
@@ -250,11 +309,14 @@ def build_backbone(
     """
     source = source.lower()
     if source == "timm":
-        return _build_timm_backbone(name, pretrained, in_chans, features_only, out_indices, drop_path_rate)
+        return _build_timm_backbone(
+            name, pretrained, in_chans, features_only, out_indices, drop_path_rate,
+            pooled=pooled, image_size=image_size,
+        )
     elif source == "torchvision":
         if features_only:
             raise ValueError("features_only is not supported for source='torchvision'")
-        return _build_torchvision_backbone(name, pretrained)
+        return _build_torchvision_backbone(name, pretrained, pooled=pooled, image_size=image_size)
     elif source in ("hf", "huggingface", "transformers"):
         if features_only:
             raise ValueError("features_only is not supported for source='hf'")

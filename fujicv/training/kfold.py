@@ -12,6 +12,8 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
+from fujicv.engine.callbacks import infer_metric_mode
+
 logger = logging.getLogger(__name__)
 
 
@@ -170,7 +172,9 @@ class KFoldTrainer:
 
             _dl_kw = {"batch_size": 32, **self.dl_kwargs}
             train_loader = DataLoader(train_ds, shuffle=True,  **_dl_kw)
-            val_loader   = DataLoader(val_ds,   shuffle=False, **_dl_kw)
+            # Every validation row needs exactly one out-of-fold prediction, so
+            # never drop the last incomplete batch here.
+            val_loader   = DataLoader(val_ds, shuffle=False, **{**_dl_kw, "drop_last": False})
 
             # Fresh model per fold
             model = self.model_factory()
@@ -187,17 +191,24 @@ class KFoldTrainer:
             history = trainer.train()
             fold_histories.append(history)
 
-            # Best metric values for this fold
-            best: Dict[str, float] = {}
-            for k, vals in history.metrics.items():
-                if "loss" in k:
-                    best[k] = float(min(vals)) if vals else float("nan")
-                else:
-                    best[k] = float(max(vals)) if vals else float("nan")
+            # Best metric values for this fold, using each metric's direction
+            # (the monitored metric follows the trainer's monitor_mode).
+            best = self._best_per_metric(
+                history.metrics,
+                monitor=getattr(trainer, "monitor_metric", None),
+                monitor_mode=getattr(trainer, "monitor_mode", None),
+            )
             fold_metrics.append(best)
 
-            # Collect OOF predictions
+            # Collect OOF predictions from the selected (best.pt) weights, not
+            # whatever the final epoch left in memory.
+            self._load_best_weights(trainer, fold_dir / "best.pt")
             oof_logits, oof_tgts = self._collect_oof(trainer.model, val_loader, trainer.device)
+            if len(oof_logits) != len(val_idx):
+                raise RuntimeError(
+                    f"Fold {fold_idx}: collected {len(oof_logits)} out-of-fold predictions "
+                    f"for {len(val_idx)} validation rows."
+                )
 
             if oof_preds is None:
                 # Initialise arrays now that we know the shapes
@@ -227,6 +238,31 @@ class KFoldTrainer:
     # ------------------------------------------------------------------
     # Helpers
     # ------------------------------------------------------------------
+
+    @staticmethod
+    def _best_per_metric(
+        metrics: Dict[str, List[float]],
+        monitor: Optional[str] = None,
+        monitor_mode: Optional[str] = None,
+    ) -> Dict[str, float]:
+        best: Dict[str, float] = {}
+        for k, vals in metrics.items():
+            finite = [float(v) for v in vals if np.isfinite(v)]
+            if not finite:
+                best[k] = float("nan")
+                continue
+            mode = monitor_mode if (k == monitor and monitor_mode) else infer_metric_mode(k)
+            best[k] = min(finite) if mode == "min" else max(finite)
+        return best
+
+    @staticmethod
+    def _load_best_weights(trainer: Any, path: Path) -> None:
+        if not path.exists():
+            logger.warning("No %s found; out-of-fold predictions use final weights.", path)
+            return
+        ckpt = torch.load(path, map_location=trainer.device, weights_only=False)
+        core = getattr(trainer, "_model_core", trainer.model)
+        core.load_state_dict(ckpt["model_state_dict"])
 
     @staticmethod
     def _collect_oof(

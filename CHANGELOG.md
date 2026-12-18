@@ -4,6 +4,95 @@ All notable changes to FujiCV are documented here.
 
 ---
 
+## [1.16.1] — 2026-12-18
+
+Correctness release. A run could finish successfully while saving a worse
+model, reporting wrong metrics, or loading different weights for inference.
+Every item below has a regression test in `tests/test_review_fixes.py`.
+
+### Model selection and checkpoints
+
+- **Metric direction** — new `Trainer(monitor_mode=...)`. By default the
+  direction is inferred from the name: losses and error metrics (`mae`, `mse`,
+  `rmse`, `mape`, `hamming`, …) are minimised, everything else maximised.
+  Previously only names containing `loss` were minimised, so monitoring
+  `val_mae` or `val_rmse` kept the *worst* epoch. Checkpointing, early stopping
+  and `KFoldTrainer` summaries share the rule (`infer_metric_mode`).
+- **Exact resume** — `last.pt` now stores scheduler, gradient-scaler, EMA,
+  best-score and early-stopping state, and is written after the epoch's
+  scheduler step. Resuming no longer lets a worse epoch replace `best.pt`.
+  Older checkpoints rebuild the best score and patience counter from history.
+- **Non-finite scores** — a `NaN`/`inf` validation score never becomes the best
+  checkpoint score or the early-stopping reference.
+- **EMA weights at inference** — with `use_ema=True`, `model_state_dict` in
+  `best.pt`/`last.pt` holds the EMA weights validation used; raw weights move to
+  `train_model_state_dict` (used for resuming). `Predictor.from_checkpoint`
+  gains `weights="auto" | "ema" | "model"`; `"auto"` also picks EMA weights from
+  older checkpoints.
+
+### Training loop
+
+- **Gradient accumulation** — microbatches are weighted by sample count and
+  normalised by the actual group size, so incomplete or uneven final groups
+  give the same update as one large batch (`Trainer` and `DistillationTrainer`).
+- **Step-based LR schedules** — `scheduler_interval="step" | "epoch"`.
+  `OneCycleLR` and schedules from `get_scheduler("cosine_warmup" |
+  "linear_warmup" | "onecycle")` (and `"cosine"` with `total_steps`) now advance
+  after every successful optimizer update instead of once per epoch.
+  `ReduceLROnPlateau` stays per epoch.
+- `DistillationTrainer` now reuses `Trainer`'s loop through a `_forward_loss`
+  hook instead of duplicating it.
+- **Loss buffers** — the trainer moves `loss_fn` to its device, so
+  `WeightedCrossEntropyLoss` built from CPU class counts works with CUDA targets.
+- **Empty loaders** — an empty training or validation loader raises a
+  `ValueError` at construction that names the split and the likely cause.
+- **DDP validation** — validation uses `UnpaddedDistributedSampler`, so
+  odd-sized datasets no longer count padded samples twice in loss and metrics.
+
+### Metrics
+
+- **AUROC** — two-class logits use the positive-class softmax probability
+  (previously column 1 alone, which could give 0.0 for perfect predictions);
+  multiclass logits are softmaxed (previously `NaN`); classes missing from the
+  validation set are skipped. New `from_logits` option.
+- **Multilabel metrics** — the trainer passes sigmoid probabilities to
+  `SubsetAccuracy`, `HammingLoss`, `mAP` and `PerLabelAUROC`, matching the
+  `Predictor`. Metrics declare `input_type = "probs"` to opt in; custom
+  metrics still receive logits. `SubsetAccuracy` / `HammingLoss` gain
+  `from_logits`, and `Predictor` gains `threshold`.
+- **Mixup / CutMix** — classification metrics score soft targets by their
+  argmax instead of failing with `NaN`.
+
+### Models and data
+
+- **Custom pooling** — `pooling="gem" | "max" | "attention"` now runs: timm and
+  torchvision backbones return unpooled features for it (`build_backbone(...,
+  pooled=False)`). Unsupported combinations raise instead of silently falling
+  back to average pooling; GeM on transformer tokens is rejected.
+- **Multilabel CSV labels** — `CSVImageDataset(multilabel_format="indices" |
+  "dense" | "names" | "auto", num_classes=...)`. `"0 2"` now becomes `[1, 0, 1]`
+  for active indices (previously `[0.0, 2.0]`). Labels are validated up front.
+- **Inference preprocessing** — the trainer records validation image size and
+  normalisation in checkpoints (`preprocessing`), and `Predictor` rebuilds the
+  same transform. `Predictor(transform=...)` / `from_checkpoint(transform=...)`
+  accept an explicit override; `Predictor.preprocess()` exposes the input tensor.
+- **K-Fold** — validation loaders keep incomplete batches even with
+  `drop_last=True`, and out-of-fold predictions come from each fold's
+  `best.pt` instead of its final epoch.
+
+### Documentation
+
+- Kaggle guide: correct `build_splits` / `build_dataloaders` settings and a
+  working `KFoldTrainer.run()` example. Regression and multilabel guides
+  describe metric direction, label formats and thresholds.
+
+### Tests
+
+- +67 tests in `tests/test_review_fixes.py`, including an offline
+  train → reload → predict recipe test.
+
+---
+
 ## [1.16.0] — 2026-08-30
 
 ### New: Generic modern HF image-encoder support

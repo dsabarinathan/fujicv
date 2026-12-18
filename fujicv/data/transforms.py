@@ -169,3 +169,39 @@ def get_hf_transforms(
     if train:
         return get_train_transforms(size, level=level, mean=mean, std=std)
     return get_val_transforms(size, mean=mean, std=std)
+
+
+def _as_float_tuple(value: Any) -> Optional[Tuple[float, ...]]:
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return (float(value),)
+    return tuple(float(v) for v in value)
+
+
+def describe_transform(transform: Any) -> Optional[dict]:
+    """Extract ``{"image_size", "mean", "std"}`` from an albumentations pipeline.
+
+    Used by :class:`~fujicv.engine.trainer.Trainer` to record validation
+    preprocessing in checkpoints, so
+    :class:`~fujicv.inference.predictor.Predictor` can rebuild the same
+    pipeline with :func:`get_val_transforms`. ``image_size`` is the output size
+    of the last ``CenterCrop`` / ``Resize`` step.
+
+    Returns:
+        The dict, or ``None`` if *transform* has no ``Normalize`` step (for
+        example a custom callable).
+    """
+    steps = getattr(transform, "transforms", None)
+    if steps is None:
+        return None
+    mean = std = None
+    image_size: Optional[int] = None
+    for t in steps:
+        if isinstance(t, A.Normalize):
+            mean, std = _as_float_tuple(t.mean), _as_float_tuple(t.std)
+        elif isinstance(t, (A.CenterCrop, A.Resize)) and getattr(t, "height", None) == getattr(t, "width", None):
+            image_size = int(t.height)
+    if mean is None or std is None:
+        return None
+    return {"image_size": image_size, "mean": mean, "std": std}

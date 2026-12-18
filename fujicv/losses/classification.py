@@ -51,7 +51,9 @@ class WeightedCrossEntropyLoss(nn.Module):
         self.loss = nn.CrossEntropyLoss(weight=weights, reduction=reduction)
 
     def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
-        return self.loss(logits.to(self.loss.weight.device), targets)
+        # The class weights are a registered buffer: move the loss module with
+        # ``.to(device)`` (Trainer does this) rather than moving the logits.
+        return self.loss(logits, targets)
 
 
 @register_loss("LabelSmoothingCE")

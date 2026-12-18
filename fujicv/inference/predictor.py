@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 import numpy as np
 import pandas as pd
@@ -30,6 +30,13 @@ class Predictor:
         task: Task type — ``'classification'``, ``'regression'``, or ``'multilabel'``.
         image_size: Expected input image size (default 224).
         device: Inference device (default auto).
+        transform: Callable used for single images, taking ``image=np.ndarray``
+            and returning ``{"image": tensor}``. Default: ImageNet-normalised
+            :func:`~fujicv.data.transforms.get_val_transforms` (or *mean* /
+            *std* when given).
+        mean: Normalisation mean for the default transform.
+        std: Normalisation std for the default transform.
+        threshold: Probability threshold for multilabel predictions (default 0.5).
     """
 
     def __init__(
@@ -39,13 +46,20 @@ class Predictor:
         task: str = "classification",
         image_size: int = 224,
         device: Optional[str] = None,
+        transform: Optional[Callable[..., Dict[str, Any]]] = None,
+        mean: Optional[Tuple[float, ...]] = None,
+        std: Optional[Tuple[float, ...]] = None,
+        threshold: float = 0.5,
     ) -> None:
         self.model = model
         self.class_to_idx = class_to_idx or {}
         self.idx_to_class = {v: k for k, v in self.class_to_idx.items()}
         self.task = task
         self.image_size = image_size
-        self._transform = get_val_transforms(image_size)
+        self.threshold = threshold
+        self._transform = (
+            transform if transform is not None else get_val_transforms(image_size, mean=mean, std=std)
+        )
 
         if device is None:
             device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -62,13 +76,18 @@ class Predictor:
         path: Union[str, Path],
         model: Optional[nn.Module] = None,
         device: Optional[str] = None,
-        image_size: int = 224,
+        image_size: Optional[int] = None,
+        transform: Optional[Callable[..., Dict[str, Any]]] = None,
+        weights: str = "auto",
+        threshold: float = 0.5,
     ) -> "Predictor":
         """Load a checkpoint and return a ready-to-use :class:`Predictor`.
 
         The checkpoint must contain at minimum ``model_state_dict``.  If it
-        also contains ``class_to_idx`` and/or ``task`` those values are used
-        automatically.
+        also contains ``class_to_idx``, ``task`` and ``preprocessing`` (image
+        size and normalisation, recorded by
+        :class:`~fujicv.engine.trainer.Trainer`) those values are used
+        automatically, so single-image prediction matches validation.
 
         Args:
             path: Path to a ``.pt`` checkpoint file.
@@ -76,7 +95,15 @@ class Predictor:
                 checkpoint does not embed the full model (which is the case for
                 FujiCV checkpoints — they only store ``state_dict``).
             device: Target device.
-            image_size: Expected input size.
+            image_size: Input size. Default: the checkpoint's recorded size,
+                else 224.
+            transform: Explicit single-image transform; overrides the
+                recorded preprocessing.
+            weights: Which weights to load. ``'auto'`` (default) loads the
+                weights validation was run with: the EMA weights when the
+                model was trained with EMA. ``'ema'`` requires EMA weights;
+                ``'model'`` loads the raw training weights.
+            threshold: Multilabel probability threshold (default 0.5).
 
         Returns:
             A configured :class:`Predictor` instance.
@@ -97,18 +124,52 @@ class Predictor:
                 "FujiCV checkpoints store only state_dict, not the full model."
             )
 
-        model.load_state_dict(ckpt["model_state_dict"])
+        model.load_state_dict(cls._select_state_dict(ckpt, weights))
+
+        prep = ckpt.get("preprocessing") or {}
+        size = image_size or prep.get("image_size") or 224
         return cls(
             model=model,
             class_to_idx=class_to_idx,
             task=task,
-            image_size=image_size,
+            image_size=size,
             device=device,
+            transform=transform,
+            mean=prep.get("mean"),
+            std=prep.get("std"),
+            threshold=threshold,
         )
+
+    @staticmethod
+    def _select_state_dict(ckpt: Dict[str, Any], weights: str) -> Any:
+        """Pick model weights from a checkpoint (see :meth:`from_checkpoint`)."""
+        if weights not in ("auto", "ema", "model"):
+            raise ValueError(f"weights must be 'auto', 'ema' or 'model', got {weights!r}")
+        recorded = ckpt.get("inference_weights")
+        if recorded is not None:
+            # FujiCV >= 1.16.1: model_state_dict holds the evaluated weights.
+            if weights == "auto" or weights == recorded:
+                return ckpt["model_state_dict"]
+            if weights == "model" and "train_model_state_dict" in ckpt:
+                return ckpt["train_model_state_dict"]
+            raise ValueError(f"Checkpoint has no {weights!r} weights (it recorded {recorded!r}).")
+        # Older checkpoints: model_state_dict holds the raw weights, and EMA
+        # weights (which validation used) live in ema_state_dict["shadow"].
+        ema = ckpt.get("ema_state_dict")
+        if weights in ("auto", "ema") and ema is not None:
+            logger.info("Loading EMA weights (the weights validation was run with).")
+            return ema["shadow"]
+        if weights == "ema":
+            raise ValueError("Checkpoint has no EMA weights.")
+        return ckpt["model_state_dict"]
 
     # ------------------------------------------------------------------
     # Core inference
     # ------------------------------------------------------------------
+
+    def preprocess(self, image_or_path: Union[str, Path, np.ndarray]) -> torch.Tensor:
+        """Return the ``(1, C, H, W)`` input tensor used for *image_or_path*."""
+        return self._load_image(image_or_path)
 
     def _load_image(self, image_or_path: Union[str, Path, np.ndarray]) -> torch.Tensor:
         if isinstance(image_or_path, (str, Path)):
@@ -180,7 +241,7 @@ class Predictor:
         if self.task == "multilabel":
             labels_out: List[Any] = []
             confs_out: List[float] = []
-            mask = scores >= 0.5
+            mask = scores >= self.threshold
             for row_scores, row_mask in zip(scores, mask):
                 present = [self.idx_to_class.get(i, str(i)) for i, m in enumerate(row_mask) if m]
                 labels_out.append(present)

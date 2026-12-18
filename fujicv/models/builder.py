@@ -67,7 +67,13 @@ class _AssembledModel(nn.Module):
             feats = self._pool_spatial(feats)
         elif feats.dim() == 3:
             feats = self._pool_tokens(feats)
-        # else already (B, C) — timm with num_classes=0 does pooling internally
+        elif self.pool_type != "avg":
+            # Already (B, C): a custom pooling module would be silently skipped.
+            raise ValueError(
+                f"pooling={self.pool_type!r} needs spatial or token features, but the "
+                "backbone returned an already pooled (B, C) vector. Use pooling='avg'."
+            )
+        # else already (B, C) — timm with num_classes=0 does average pooling internally
 
         return self.custom_layers(feats)
 
@@ -88,6 +94,13 @@ class _AssembledModel(nn.Module):
         """
         if self.pool_type == "attention":
             return self._pool(feats)
+        if self.pool_type == "max":
+            return torch.amax(feats, dim=1)
+        if self.pool_type == "gem":
+            raise ValueError(
+                "pooling='gem' requires a CNN feature map; transformer token features "
+                "can be negative. Use 'avg', 'max' or 'attention' with this backbone."
+            )
         return feats.mean(dim=1)
 
 
@@ -163,6 +176,8 @@ class ModelBuilder:
             pretrained=self.pretrained,
             drop_path_rate=self.drop_path_rate if self.drop_path_rate > 0.0 else None,
             image_size=self.image_size,
+            # Custom pooling needs the unpooled feature map / tokens.
+            pooled=self.pooling == "avg",
         )
         backbone: nn.Module = bb["model"]
         out_features: int = bb["out_features"]

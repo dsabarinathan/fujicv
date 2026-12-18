@@ -33,8 +33,11 @@ class MixupCollator:
     one-hot labels:  ``x' = λx_i + (1-λ)x_j``,  ``y' = λy_i + (1-λ)y_j``.
 
     Use as the ``collate_fn`` argument to a DataLoader.  The loss must accept
-    **soft** targets (e.g. ``CrossEntropyLoss`` supports soft labels in PyTorch
-    ≥ 1.10 via the ``label_smoothing`` path, or use ``BCEWithLogitsLoss``).
+    **soft** targets (``torch.nn.CrossEntropyLoss`` accepts class-probability
+    targets since PyTorch 1.10).  Targets are always returned as soft
+    ``(B, num_classes)`` vectors, even when mixing is skipped, so a batch's
+    format never changes.  :class:`~fujicv.engine.trainer.Trainer` scores
+    classification metrics against the ``argmax`` of soft targets.
 
     Args:
         alpha: Beta distribution concentration parameter (default 0.4).

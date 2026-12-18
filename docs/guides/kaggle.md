@@ -14,10 +14,14 @@ from fujicv.utils import set_seed
 import torch.optim as optim
 
 set_seed(42)
-train_df, val_df, _ = build_splits({"csv_path": "train.csv", "image_col": "path", "label_col": "label"})
-train_loader, val_loader, _ = build_dataloaders(train_df, val_df, None,
-    {"image_col": "path", "label_col": "label", "task": "classification"},
-    {"preset": "heavy", "image_size": 224})
+dataset_cfg = {
+    "csv_path": "train.csv", "image_dir": "train_images/",
+    "image_col": "path", "label_col": "label", "task": "classification",
+}
+train_df, val_df, _ = build_splits(dataset_cfg)
+train_loader, val_loader, _ = build_dataloaders(
+    train_df, val_df, None, dataset_cfg, {"level": "heavy", "image_size": 224},
+)
 
 model = ModelBuilder("efficientnet_b3", task="classification", num_outputs=NUM_CLASSES).build()
 trainer = Trainer(
@@ -33,16 +37,36 @@ trainer.train()
 ## Stratified K-Fold OOF
 
 ```python
+from fujicv.data import CSVImageDataset, get_train_transforms, get_val_transforms
 from fujicv.training import KFoldTrainer
+
+def dataset_factory(df, transform):
+    return CSVImageDataset(df, "train_images/", "path", "label", "classification", transform)
+
+def trainer_factory(model, train_loader, val_loader):
+    return Trainer(
+        model=model, train_loader=train_loader, val_loader=val_loader,
+        loss_fn=get_loss("CrossEntropyLoss"),
+        metrics={"accuracy": get_metric("Accuracy")},
+        optimizer=optim.AdamW(model.parameters(), lr=3e-4),
+        epochs=10, task="classification",
+        output_dir="kfold_outputs/",  # KFoldTrainer redirects each fold to fold_<k>/
+    )
 
 kfold = KFoldTrainer(
     model_factory=lambda: ModelBuilder("resnet34", task="classification", num_outputs=5).build(),
-    dataset_factory=lambda df: MyDataset(df),
-    trainer_factory=lambda model, tl, vl, fold_dir: Trainer(model, tl, vl, ...),
+    train_df=train_df,
+    dataset_factory=dataset_factory,
+    train_transform=get_train_transforms(224),
+    val_transform=get_val_transforms(224),
+    trainer_factory=trainer_factory,
     n_splits=5,
     stratify_col="label",
+    output_dir="kfold_outputs/",
 )
-summary, oof_preds = kfold.fit(train_df, output_dir="kfold_outputs/")
+results = kfold.run()
+print(results["summary"])          # mean / std / min / max of each fold's best metrics
+oof_preds = results["oof_preds"]   # out-of-fold logits from each fold's best.pt, one row per sample
 ```
 
 ## LR Finder before training

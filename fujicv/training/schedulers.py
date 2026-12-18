@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import math
-from typing import Optional, Union
+import warnings
+from typing import Optional, TypeVar, Union
 
 import torch
 from torch.optim import Optimizer
@@ -105,6 +106,19 @@ def cosine_with_warmup(
     return LambdaLR(optimizer, lr_lambda=_lr_lambda)
 
 
+_S = TypeVar("_S")
+
+
+def _tag(scheduler: _S, interval: str) -> _S:
+    """Record whether *scheduler* counts epochs or optimizer steps.
+
+    :class:`~fujicv.engine.trainer.Trainer` reads this attribute to decide
+    when to call ``scheduler.step()`` (override with ``scheduler_interval``).
+    """
+    scheduler._fujicv_interval = interval  # type: ignore[attr-defined]
+    return scheduler
+
+
 def get_scheduler(
     name: str,
     optimizer: Optimizer,
@@ -147,7 +161,11 @@ def get_scheduler(
         min_lr_ratio: Final / base LR ratio for ``'cosine_warmup'`` (default 0.0).
 
     Returns:
-        A scheduler instance.
+        A scheduler instance, tagged with the unit it counts so that
+        :class:`~fujicv.engine.trainer.Trainer` steps it at the right time:
+        ``'cosine_warmup'``, ``'linear_warmup'`` and ``'onecycle'`` count
+        optimizer steps, as does ``'cosine'`` when ``total_steps`` is known; ``'cosine'`` (from ``epochs``), ``'step'`` and
+        ``'plateau'`` count epochs (``'step'`` warmup is measured in epochs).
 
     Example::
 
@@ -164,38 +182,50 @@ def get_scheduler(
         if total_steps is None:
             raise ValueError("'cosine_warmup' requires total_steps (or epochs + steps_per_epoch)")
         ws = warmup_steps if warmup_steps > 0 else max(1, total_steps // 20)
-        return cosine_with_warmup(optimizer, ws, total_steps, min_lr_ratio)
+        return _tag(cosine_with_warmup(optimizer, ws, total_steps, min_lr_ratio), "step")
 
     if name == "linear_warmup":
         if warmup_steps <= 0:
             raise ValueError("'linear_warmup' requires warmup_steps > 0")
-        return linear_warmup_schedule(optimizer, warmup_steps)
+        return _tag(linear_warmup_schedule(optimizer, warmup_steps), "step")
 
     if name == "cosine":
         T = total_steps if total_steps is not None else (epochs or 10)
+        interval = "step" if total_steps is not None else "epoch"
+        if total_steps is None and warmup_steps > 0:
+            warnings.warn(
+                "get_scheduler('cosine') without total_steps counts epochs, so "
+                f"warmup_steps={warmup_steps} is measured in epochs. Pass total_steps "
+                "(or epochs + steps_per_epoch) for a warmup in optimizer steps.",
+                UserWarning,
+                stacklevel=2,
+            )
         sched = CosineAnnealingLR(optimizer, T_max=T, eta_min=eta_min)
         if warmup_steps > 0:
-            return linear_warmup_schedule(optimizer, warmup_steps, after_scheduler=sched)
-        return sched
+            return _tag(
+                linear_warmup_schedule(optimizer, warmup_steps, after_scheduler=sched), interval
+            )
+        return _tag(sched, interval)
 
     if name == "step":
         sched = StepLR(optimizer, step_size=step_size, gamma=gamma)
         if warmup_steps > 0:
-            return linear_warmup_schedule(optimizer, warmup_steps, after_scheduler=sched)
-        return sched
+            return _tag(
+                linear_warmup_schedule(optimizer, warmup_steps, after_scheduler=sched), "epoch"
+            )
+        return _tag(sched, "epoch")
 
     if name == "onecycle":
         if total_steps is None:
             raise ValueError("'onecycle' requires total_steps (or epochs + steps_per_epoch)")
         base_lr = optimizer.param_groups[0]["lr"]
-        return OneCycleLR(
-            optimizer,
-            max_lr=max_lr or base_lr * 10,
-            total_steps=total_steps,
+        return _tag(
+            OneCycleLR(optimizer, max_lr=max_lr or base_lr * 10, total_steps=total_steps),
+            "step",
         )
 
     if name == "plateau":
-        return ReduceLROnPlateau(optimizer, patience=patience, factor=factor)
+        return _tag(ReduceLROnPlateau(optimizer, patience=patience, factor=factor), "epoch")
 
     raise ValueError(
         f"Unknown scheduler '{name}'. Choose from: "

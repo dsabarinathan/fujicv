@@ -1,4 +1,12 @@
-"""Multi-label classification metrics."""
+"""Multi-label classification metrics.
+
+All metrics here take ``y_pred`` as per-label **probabilities** by default.
+:class:`~fujicv.engine.trainer.Trainer` converts logits with a sigmoid before
+calling them (they declare ``input_type = "probs"``), matching
+:class:`~fujicv.inference.predictor.Predictor`, which thresholds sigmoid
+probabilities. Pass ``from_logits=True`` when calling a thresholded metric
+directly on raw logits.
+"""
 
 from __future__ import annotations
 
@@ -9,41 +17,57 @@ from fujicv.metrics.registry import register_metric
 
 
 class _BaseMetric:
+    input_type = "probs"
+
     def __call__(self, y_true: np.ndarray, y_pred: np.ndarray) -> float:
         raise NotImplementedError
 
 
-@register_metric("SubsetAccuracy")
-class SubsetAccuracy(_BaseMetric):
-    """Subset accuracy (exact match ratio)."""
+def _sigmoid(x: np.ndarray) -> np.ndarray:
+    return np.asarray(1.0 / (1.0 + np.exp(-x)))
 
-    def __init__(self, threshold: float = 0.5) -> None:
+
+class _ThresholdedMetric(_BaseMetric):
+    def __init__(self, threshold: float = 0.5, from_logits: bool = False) -> None:
         self.threshold = threshold
+        self.from_logits = from_logits
+
+    def _binarize(self, y_pred: np.ndarray) -> np.ndarray:
+        y_pred = np.asarray(y_pred, dtype=np.float64)
+        if self.from_logits:
+            y_pred = _sigmoid(y_pred)
+        return (y_pred >= self.threshold).astype(int)
+
+
+@register_metric("SubsetAccuracy")
+class SubsetAccuracy(_ThresholdedMetric):
+    """Subset accuracy (exact match ratio).
+
+    Args:
+        threshold: Probability threshold for a positive label (default 0.5).
+        from_logits: Apply a sigmoid to ``y_pred`` first (default ``False``).
+    """
 
     def __call__(self, y_true: np.ndarray, y_pred: np.ndarray) -> float:
-        y_bin = (y_pred >= self.threshold).astype(int)
-        return float(sk.accuracy_score(y_true, y_bin))
+        return float(sk.accuracy_score(y_true, self._binarize(y_pred)))
 
 
 @register_metric("HammingLoss")
-class HammingLoss(_BaseMetric):
+class HammingLoss(_ThresholdedMetric):
     """Hamming loss — fraction of incorrectly predicted labels.
 
     Args:
-        threshold: Threshold for converting probabilities to binary predictions.
+        threshold: Probability threshold for a positive label (default 0.5).
+        from_logits: Apply a sigmoid to ``y_pred`` first (default ``False``).
     """
 
-    def __init__(self, threshold: float = 0.5) -> None:
-        self.threshold = threshold
-
     def __call__(self, y_true: np.ndarray, y_pred: np.ndarray) -> float:
-        y_bin = (y_pred >= self.threshold).astype(int)
-        return float(sk.hamming_loss(y_true, y_bin))
+        return float(sk.hamming_loss(y_true, self._binarize(y_pred)))
 
 
 @register_metric("mAP")
 class mAP(_BaseMetric):
-    """Mean average precision across all labels."""
+    """Mean average precision across all labels (logits or probabilities)."""
 
     def __call__(self, y_true: np.ndarray, y_pred: np.ndarray) -> float:
         try:
@@ -54,7 +78,7 @@ class mAP(_BaseMetric):
 
 @register_metric("PerLabelAUROC")
 class PerLabelAUROC(_BaseMetric):
-    """Macro-averaged AUROC computed per label.
+    """Macro-averaged AUROC computed per label (logits or probabilities).
 
     Returns the mean AUROC across labels that have both positive and negative
     samples; labels with only one class present are skipped.

@@ -19,10 +19,16 @@ trainer = Trainer(
     metrics={"mae": MAE(), "rmse": RMSE()},
     optimizer=torch.optim.AdamW(model.parameters(), lr=1e-3),
     epochs=20, task="regression", output_dir="runs/reg",
-    monitor_metric="val_mae",   # lower is better → mode="min"
+    monitor_metric="val_mae",   # inferred as lower-is-better (monitor_mode="min")
 )
 history = trainer.train()
 ```
+
+Checkpointing, early stopping and K-Fold summaries all use the monitored
+metric's direction. FujiCV minimises losses and error metrics (names containing
+`loss`, `mae`, `mse`, `rmse`, `mape`, `hamming`, …) and maximises everything
+else (accuracy, F1, AUROC, R², …). Pass `monitor_mode="min"` or `"max"` for a
+custom metric name.
 
 ## Multi-output regression
 

@@ -30,8 +30,9 @@ class CSVImageDataset(Dataset):
             to this directory.  If an absolute path is already present in the
             CSV it will be used as-is.
         image_col: Column containing image filenames or paths.
-        label_col: Column containing labels.  For multilabel tasks this should
-            be a column of space/comma-separated strings or a list column.
+        label_col: Column containing labels.  For multilabel tasks this is a
+            space/comma-separated string or a list per row, interpreted
+            according to *multilabel_format*.
         task: One of ``'classification'``, ``'regression'``, ``'multilabel'``,
             ``'multiclass'``.
         transform: An albumentations ``Compose`` pipeline (or any callable that
@@ -39,6 +40,23 @@ class CSVImageDataset(Dataset):
         class_to_idx: Optional mapping from class name → integer index.  If
             omitted for classification tasks it is built from the unique values
             in *label_col*.
+        num_classes: (multilabel) Number of labels. Required for
+            ``'indices'`` unless *class_to_idx* is given; otherwise inferred.
+        multilabel_format: How to read multilabel labels:
+
+            * ``'indices'`` — active label indices, e.g. ``"0 2"`` → ``[1, 0, 1]``
+              (with ``num_classes=3``). Empty / missing labels mean no label.
+            * ``'dense'`` — one value per label, e.g. ``"1 0 1"``.
+            * ``'names'`` — active label names, e.g. ``"cat dog"``, mapped
+              through *class_to_idx* (built from all names if omitted).
+            * ``'auto'`` (default) — ``'names'`` if any token is not a number;
+              ``'dense'`` if every row has the same number (≥ 2) of 0/1 values
+              (equal to *num_classes* when given); otherwise ``'indices'``.
+              Rows such as ``"0 1"`` are ambiguous, so pass the format
+              explicitly when you can.
+
+            Labels are validated when the dataset is built: out-of-range
+            indices, unknown names and wrong vector lengths raise ``ValueError``.
     """
 
     def __init__(
@@ -50,7 +68,14 @@ class CSVImageDataset(Dataset):
         task: str,
         transform: Optional[Callable] = None,
         class_to_idx: Optional[Dict[str, int]] = None,
+        num_classes: Optional[int] = None,
+        multilabel_format: str = "auto",
     ) -> None:
+        if multilabel_format not in ("auto", "indices", "dense", "names"):
+            raise ValueError(
+                "multilabel_format must be 'auto', 'indices', 'dense' or 'names', "
+                f"got {multilabel_format!r}"
+            )
         if task not in _VALID_TASKS:
             raise ValueError(f"task must be one of {sorted(_VALID_TASKS)}, got {task!r}")
 
@@ -84,6 +109,122 @@ class CSVImageDataset(Dataset):
         else:
             self.class_to_idx = class_to_idx or {}
 
+        self.num_classes = num_classes
+        self.multilabel_format = multilabel_format
+        if task == "multilabel":
+            self._setup_multilabel()
+
+    # ------------------------------------------------------------------
+    # Multilabel parsing
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _ml_tokens(raw: Any) -> list:
+        if raw is None:
+            return []
+        if isinstance(raw, str):
+            return raw.replace(",", " ").split()
+        if isinstance(raw, (list, tuple, np.ndarray, pd.Series)):
+            return [str(x).strip() for x in raw]
+        if isinstance(raw, float) and np.isnan(raw):
+            return []
+        return [str(raw)]
+
+    @staticmethod
+    def _is_number(tok: str) -> bool:
+        try:
+            float(tok)
+        except ValueError:
+            return False
+        return True
+
+    def _setup_multilabel(self) -> None:
+        rows = [self._ml_tokens(v) for v in self.df[self.label_col]] if len(self.df) else []
+        all_tokens = [t for r in rows for t in r]
+        fmt = self.multilabel_format
+
+        if fmt == "auto":
+            if any(not self._is_number(t) for t in all_tokens):
+                fmt = "names"
+            else:
+                lengths = {len(r) for r in rows}
+                binary = all(float(t) in (0.0, 1.0) for t in all_tokens)
+                same_len = len(lengths) == 1 and next(iter(lengths)) >= 2
+                if (
+                    rows
+                    and binary
+                    and same_len
+                    and (self.num_classes is None or next(iter(lengths)) == self.num_classes)
+                ):
+                    fmt = "dense"
+                else:
+                    fmt = "indices"
+            logger.info(
+                "Multilabel labels in %r parsed as %r; pass multilabel_format to override.",
+                self.label_col,
+                fmt,
+            )
+        self.multilabel_format = fmt
+
+        if fmt == "names":
+            if not self.class_to_idx:
+                names = sorted(set(all_tokens))
+                self.class_to_idx = {n: i for i, n in enumerate(names)}
+            if self.num_classes is None:
+                self.num_classes = max(self.class_to_idx.values()) + 1 if self.class_to_idx else 0
+        elif fmt == "indices":
+            if self.num_classes is None and self.class_to_idx:
+                self.num_classes = max(self.class_to_idx.values()) + 1
+            if self.num_classes is None:
+                max_idx = max((int(float(t)) for t in all_tokens), default=-1)
+                self.num_classes = max_idx + 1
+                logger.warning(
+                    "num_classes not given for multilabel indices; inferred %d from the "
+                    "largest index. Pass num_classes so labels absent from this split "
+                    "are counted.",
+                    self.num_classes,
+                )
+        else:  # dense
+            if self.num_classes is None:
+                self.num_classes = len(rows[0]) if rows else 0
+
+        if self.num_classes is not None and self.num_classes <= 0 and rows:
+            raise ValueError("Could not determine the number of multilabel classes.")
+
+        for i, raw in enumerate(self.df[self.label_col]):
+            self._encode_multilabel(raw, row=i)  # validate every row up front
+
+    def _encode_multilabel(self, raw: Any, row: Optional[int] = None) -> torch.Tensor:
+        tokens = self._ml_tokens(raw)
+        where = f" (row {row})" if row is not None else ""
+        n = int(self.num_classes or 0)
+        fmt = self.multilabel_format
+
+        if fmt == "dense":
+            if len(tokens) != n:
+                raise ValueError(
+                    f"Multilabel label {raw!r}{where} has {len(tokens)} values; expected {n}."
+                )
+            return torch.tensor([float(t) for t in tokens], dtype=torch.float32)
+
+        vec = torch.zeros(n, dtype=torch.float32)
+        for tok in tokens:
+            if fmt == "names":
+                if tok not in self.class_to_idx:
+                    raise ValueError(f"Unknown multilabel class {tok!r}{where}.")
+                idx = self.class_to_idx[tok]
+            else:
+                value = float(tok)
+                if not value.is_integer():
+                    raise ValueError(f"Multilabel index {tok!r}{where} is not an integer.")
+                idx = int(value)
+            if not 0 <= idx < n:
+                raise ValueError(
+                    f"Multilabel index {idx}{where} is out of range for {n} classes."
+                )
+            vec[idx] = 1.0
+        return vec
+
     def _resolve_path(self, filename: str) -> Path:
         p = Path(filename)
         if p.is_absolute():
@@ -115,11 +256,7 @@ class CSVImageDataset(Dataset):
         elif self.task == "regression":
             return torch.tensor(float(raw), dtype=torch.float32)
         elif self.task == "multilabel":
-            # Support comma/space-separated strings or lists
-            if isinstance(raw, str):
-                raw = [x.strip() for x in raw.replace(",", " ").split()]
-            # Expect a list of 0/1 or float values
-            return torch.tensor([float(v) for v in raw], dtype=torch.float32)
+            return self._encode_multilabel(raw)
         else:
             raise ValueError(f"Unknown task: {self.task}")
 
