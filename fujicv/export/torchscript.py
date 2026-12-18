@@ -11,6 +11,22 @@ import torch.nn as nn
 logger = logging.getLogger(__name__)
 
 
+def _torchscript_available() -> bool:
+    """``False`` on PyTorch builds without TorchScript (removed in PyTorch 2.16)."""
+    return all(hasattr(torch.jit, name) for name in ("trace", "script", "save", "load"))
+
+
+def _require_torchscript(action: str) -> None:
+    if not _torchscript_available():
+        raise RuntimeError(
+            f"Cannot {action}: TorchScript is not available in PyTorch {torch.__version__} "
+            "(it was removed in PyTorch 2.16). Export with "
+            "fujicv.export.to_onnx, or with torch.export.export / torch.export.save "
+            "and load with torch.export.load. To keep using TorchScript, install "
+            '"torch<2.16".'
+        )
+
+
 def export_torchscript(
     model: nn.Module,
     output_path: Union[str, Path],
@@ -35,6 +51,7 @@ def export_torchscript(
 
     Raises:
         ValueError: If *method* is not ``'trace'`` or ``'script'``.
+        RuntimeError: If the installed PyTorch has no TorchScript (2.16+).
 
     Example::
 
@@ -44,6 +61,10 @@ def export_torchscript(
         scripted = export_torchscript(model, "model.pt", torch.randn(1, 3, 224, 224))
         verify_torchscript(scripted, torch.randn(1, 3, 224, 224), original_model=model)
     """
+    if method not in ("trace", "script"):
+        raise ValueError(f"method must be 'trace' or 'script', got '{method!r}'")
+    _require_torchscript("export to TorchScript")
+
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -51,10 +72,8 @@ def export_torchscript(
     with torch.no_grad():
         if method == "trace":
             scripted = torch.jit.trace(model, example_inputs, strict=strict)
-        elif method == "script":
-            scripted = torch.jit.script(model)
         else:
-            raise ValueError(f"method must be 'trace' or 'script', got '{method!r}'")
+            scripted = torch.jit.script(model)
 
     torch.jit.save(scripted, str(output_path))
     logger.info("Model exported to TorchScript: %s", output_path)
@@ -111,5 +130,9 @@ def load_torchscript(
 
     Returns:
         The loaded :class:`torch.jit.ScriptModule`.
+
+    Raises:
+        RuntimeError: If the installed PyTorch has no TorchScript (2.16+).
     """
+    _require_torchscript("load a TorchScript model")
     return torch.jit.load(str(path), map_location=map_location)

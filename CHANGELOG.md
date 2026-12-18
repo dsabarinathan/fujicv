@@ -4,6 +4,27 @@ All notable changes to FujiCV are documented here.
 
 ---
 
+## [1.16.2] — 2026-12-18
+
+Compatibility release for PyTorch 2.16 and current CI runners.
+
+### Changed
+
+- **Python 3.10+ is required.** Python 3.9 reached end of life in October 2025
+  and is no longer available on GitHub's Ubuntu runners. Python 3.9 users can
+  stay on 1.16.1. CI now tests Python 3.10, 3.11 and 3.12.
+
+### Fixed
+
+- **TorchScript on PyTorch 2.16+** — PyTorch 2.16 removed `torch.jit.trace`,
+  `torch.jit.script`, `torch.jit.save` and `torch.jit.load`.
+  `export_torchscript` and `load_torchscript` now raise a `RuntimeError` that
+  points to `fujicv.export.to_onnx` and `torch.export`, instead of an
+  `AttributeError`. TorchScript tests are skipped on those PyTorch versions.
+  Install `"torch<2.16"` to keep using TorchScript.
+
+---
+
 ## [1.16.1] — 2026-12-18
 
 Correctness release. A run could finish successfully while saving a worse

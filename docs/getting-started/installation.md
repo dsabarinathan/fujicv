@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-FujiCV requires **Python 3.9+** and **PyTorch 2.0+**.
+FujiCV requires **Python 3.10+** and **PyTorch 2.0+**.
 
 Install PyTorch first (choose the right CUDA build for your system):
 

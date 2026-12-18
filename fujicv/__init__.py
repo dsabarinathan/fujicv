@@ -1,6 +1,6 @@
 """FujiCV — image classification and regression built on timm + torchvision."""
 
-__version__ = "1.16.1"
+__version__ = "1.16.2"
 __author__ = "FujiCV Contributors"
 
 from fujicv.data.datasets import get_default_dataset  # noqa: F401

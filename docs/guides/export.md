@@ -25,6 +25,13 @@ quantize_onnx("model.onnx", "model_int8.onnx")
 
 ## TorchScript export
 
+!!! warning "PyTorch 2.16 removed TorchScript"
+    `torch.jit.trace`, `torch.jit.script`, `torch.jit.save` and `torch.jit.load`
+    no longer exist in PyTorch 2.16 and later. There, `export_torchscript` and
+    `load_torchscript` raise a `RuntimeError`. Use ONNX export (above), or
+    `torch.export.export` with `torch.export.save` / `torch.export.load`.
+    To keep using TorchScript, install `"torch<2.16"`.
+
 ```python
 import torch
 from fujicv.export import export_torchscript, verify_torchscript, load_torchscript

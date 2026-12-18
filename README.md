@@ -4,7 +4,7 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/fujicv?color=blue)](https://pypi.org/project/fujicv/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/fujicv)](https://pypi.org/project/fujicv/)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
 [![CI](https://github.com/dsabarinathan/fujicv/actions/workflows/ci.yml/badge.svg)](https://github.com/dsabarinathan/fujicv/actions)
 [![GitHub Discussions](https://img.shields.io/github/discussions/dsabarinathan/fujicv)](https://github.com/dsabarinathan/fujicv/discussions)
